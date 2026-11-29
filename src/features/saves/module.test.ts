@@ -266,7 +266,7 @@ it.each(['catalog', 'removed', 'disposed'] as const)('does not report cancelled 
 
 it.each([
     { error: 'complexity', diagnostic: { subcode: 'projection-chars', actual: 16_780_000, limit: 16_777_216 } },
-    { error: 'format', diagnostic: { phase: 'header', decodedBytes: 0, decodedLimitBytes: 1_073_741_824 } },
+    { error: 'format', diagnostic: { subcode: 'zlib-method', phase: 'header', decodedBytes: 0, decodedLimitBytes: 1_073_741_824 } },
 ] as const)('keeps $error diagnostics for the active import and clears them on retry, another failure and close', async ({ error, diagnostic }) => {
     const decode = vi.fn<SaveImportDecoder>().mockRejectedValueOnce(new SaveImportError(error, diagnostic))
         .mockImplementation(() => new Promise(() => {}));

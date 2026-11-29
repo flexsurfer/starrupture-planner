@@ -7,7 +7,9 @@ it.each([['wrong.json', 10, 'extension'], ['SaveData.dat', 2119, 'extension'], [
     const arrayBuffer = vi.fn();
     const failure = await readSaveFile({ name: String(name), size: Number(size), arrayBuffer }).catch(error => error);
     expect(failure).toMatchObject({ code });
-    if (code === 'format') expect(failure.diagnostic).toEqual({ phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES });
+    if (code === 'format') expect(failure.diagnostic).toEqual({
+        subcode: 'header-too-short', phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
+    });
     expect(arrayBuffer).not.toHaveBeenCalled();
 });
 it('returns bytes without interpreting them and verifies the reported file size', async () => {

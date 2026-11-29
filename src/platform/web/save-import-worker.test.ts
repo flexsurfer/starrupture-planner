@@ -85,7 +85,7 @@ it.each(['format', 'declared-size'] as const)('sends real %s diagnostics through
     await worker.onmessage({ data: { file: new Blob([bytes]), context: saveDataContext } } as MessageEvent);
     expect(structuredClone(worker.postMessage.mock.calls[0][0])).toEqual({ error, diagnostic: {
         phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
-        ...(error === 'declared-size' ? { declaredBytes: MAX_DECODED_SAVE_BYTES + 1 } : {}),
+        ...(error === 'declared-size' ? { declaredBytes: MAX_DECODED_SAVE_BYTES + 1 } : { subcode: 'zlib-method' }),
     } });
 });
 

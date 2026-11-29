@@ -32,6 +32,7 @@ it('transfers bytes to a worker, returns its report, and releases the worker', a
 
 it.each([
     { error: 'complexity', diagnostic: { subcode: 'projection-chars', actual: 16_780_000, limit: 16_777_216 } },
+    { error: 'format', diagnostic: { subcode: 'zlib-method', phase: 'header', decodedBytes: 0, decodedLimitBytes: 1_073_741_824 } },
     { error: 'declared-size', diagnostic: { phase: 'header', declaredBytes: 1_073_741_825, decodedBytes: 0, decodedLimitBytes: 1_073_741_824 } },
     { error: 'decoded-size', diagnostic: { phase: 'decompression', declaredBytes: 1_073_741_824, decodedBytes: 1_073_741_825, decodedLimitBytes: 1_073_741_824 } },
 ])('preserves structured $error diagnostics when reconstructing a worker error', async ({ error, diagnostic }) => {

@@ -176,6 +176,9 @@ Decoder failures also attach `decode_phase` (`header`, `decompression`, `parse`,
 or `analysis`), `decoded_bytes` observed so far, and `decoded_limit_bytes`.
 `declared_bytes` is present only after recognizing the container header and
 remains an unverified claim. A header rejection reports zero decoded bytes.
+For `error: format`, `subcode` records the first failed check in this order
+`header-too-short`, `zlib-method`, `zlib-window-size`, `zlib-header-checksum`,
+and `zlib-preset-dictionary`.
 The existing top-level telemetry `stage` still identifies preparation, decoding,
 or workspace adoption; `decode_phase` narrows the decoding stage.
 

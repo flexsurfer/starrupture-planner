@@ -22,12 +22,21 @@ export interface SaveImportDecodeDiagnostic {
     decodedLimitBytes: number;
 }
 
-export type SaveImportDiagnostic = SaveImportDecodeDiagnostic
+const formatSubcodes = [
+    'header-too-short', 'zlib-method', 'zlib-window-size', 'zlib-header-checksum', 'zlib-preset-dictionary',
+] as const;
+
+export interface SaveImportFormatDiagnostic extends SaveImportDecodeDiagnostic {
+    phase: 'header';
+    subcode: typeof formatSubcodes[number];
+}
+
+export type SaveImportDiagnostic = SaveImportDecodeDiagnostic | SaveImportFormatDiagnostic
     | (SaveImportComplexityDiagnostic & Partial<SaveImportDecodeDiagnostic>);
 
 const byteCount = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 
-/** Detach only known diagnostic fields; discard stale complexity counters for other errors. */
+/** Detach only known diagnostic fields for the current error. */
 export function copySaveImportDiagnostic(error: string, diagnostic?: SaveImportDiagnostic | null): SaveImportDiagnostic | undefined {
     if (!diagnostic) return;
     const measurements = diagnostic.phase && ['header', 'decompression', 'parse', 'analysis'].includes(diagnostic.phase)
@@ -35,8 +44,12 @@ export function copySaveImportDiagnostic(error: string, diagnostic?: SaveImportD
         ? { phase: diagnostic.phase, decodedBytes: diagnostic.decodedBytes, decodedLimitBytes: diagnostic.decodedLimitBytes,
             ...(byteCount(diagnostic.declaredBytes)
                 ? { declaredBytes: diagnostic.declaredBytes } : {}) } : undefined;
-    if (error === 'complexity' && 'subcode' in diagnostic) {
+    if (error === 'complexity' && 'actual' in diagnostic) {
         return { subcode: diagnostic.subcode, actual: diagnostic.actual, limit: diagnostic.limit, ...measurements };
+    }
+    if (error === 'format' && measurements?.phase === 'header' && 'subcode' in diagnostic
+        && !('actual' in diagnostic) && formatSubcodes.includes(diagnostic.subcode)) {
+        return { ...measurements, phase: 'header', subcode: diagnostic.subcode };
     }
     return measurements;
 }
@@ -46,7 +59,8 @@ export function saveImportDiagnosticData(error: string, diagnostic?: SaveImportD
     const selected = copySaveImportDiagnostic(error, diagnostic);
     const data: Record<string, string | number> = {};
     if (!selected) return data;
-    if ('subcode' in selected) Object.assign(data, { subcode: selected.subcode, actual: selected.actual, limit: selected.limit });
+    if ('subcode' in selected) data.subcode = selected.subcode;
+    if ('actual' in selected) Object.assign(data, { actual: selected.actual, limit: selected.limit });
     if (selected.phase) data.decode_phase = selected.phase;
     if (selected.declaredBytes !== undefined) data.declared_bytes = selected.declaredBytes;
     if (selected.decodedBytes !== undefined) data.decoded_bytes = selected.decodedBytes;

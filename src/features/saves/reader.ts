@@ -13,7 +13,7 @@ export function validateSaveFile(file: Pick<SaveFileSource, 'name' | 'size'>): v
     if (!/\.sav$/i.test(file.name)) throw new SaveImportError('extension');
     if (!Number.isSafeInteger(file.size) || file.size < 0 || file.size > MAX_SAVE_BYTES) throw new SaveImportError('file-size');
     if (file.size < 6) throw new SaveImportError('format', {
-        phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
+        subcode: 'header-too-short', phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
     });
 }
 

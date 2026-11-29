@@ -1,12 +1,18 @@
 import { analyzeSave } from './analyze';
 import { createSaveJsonParser } from './stream-json';
-import { SaveImportError, type SaveImportDecodeDiagnostic } from '../import-error';
+import { SaveImportError, type SaveImportDecodeDiagnostic, type SaveImportFormatDiagnostic } from '../import-error';
 import type { SaveDecodeContext } from './types';
 import type { SaveSnapshot } from '../snapshot';
 import { MAX_SAVE_BYTES, MAX_DECODED_SAVE_BYTES } from '../import-limits';
 export { SaveImportError } from '../import-error';
 
 export { MAX_DECODED_SAVE_BYTES } from '../import-limits';
+
+function rejectHeader(subcode: SaveImportFormatDiagnostic['subcode']): never {
+    throw new SaveImportError('format', {
+        subcode, phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
+    });
+}
 
 /** The observed container is uint32 LE decoded length followed by zlib UTF-8 JSON. */
 export async function decodeSave(source: ArrayBuffer | Blob, context: SaveDecodeContext, signal?: AbortSignal): Promise<SaveSnapshot> {
@@ -18,7 +24,7 @@ export async function decodeSave(source: ArrayBuffer | Blob, context: SaveDecode
     let declaredSize: number | undefined;
     let decodedSize = 0;
     try {
-        if (size < 6) throw new SaveImportError('format');
+        if (size < 6) rejectHeader('header-too-short');
         let header: ArrayBuffer;
         try { header = await blob.slice(0, 6).arrayBuffer(); }
         catch { throw new SaveImportError('read'); }
@@ -28,9 +34,10 @@ export async function decodeSave(source: ArrayBuffer | Blob, context: SaveDecode
         const [cmf, flg] = [bytes[4], bytes[5]];
         // RFC 1950: DEFLATE, window <= 32 KiB, header checksum, no preset dictionary.
         // Validate these before treating arbitrary leading bytes as a declared length.
-        if ((cmf & 15) !== 8 || (cmf >> 4) > 7 || ((cmf << 8) | flg) % 31 !== 0 || (flg & 32) !== 0) {
-            throw new SaveImportError('format');
-        }
+        if ((cmf & 15) !== 8) rejectHeader('zlib-method');
+        if ((cmf >> 4) > 7) rejectHeader('zlib-window-size');
+        if (((cmf << 8) | flg) % 31 !== 0) rejectHeader('zlib-header-checksum');
+        if ((flg & 32) !== 0) rejectHeader('zlib-preset-dictionary');
         declaredSize = new DataView(header).getUint32(0, true);
         if (!declaredSize) throw new SaveImportError('size-header');
         if (declaredSize > MAX_DECODED_SAVE_BYTES) throw new SaveImportError('declared-size');

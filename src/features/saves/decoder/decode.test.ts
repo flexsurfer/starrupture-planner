@@ -25,19 +25,27 @@ it.each(['GVAS', '{"timestamp":"synthetic"}', '<html>not a save</html>'])('rejec
     expect(failure.diagnostic).not.toHaveProperty('declaredBytes');
 });
 
+it('reports a file too short to contain a header', async () => {
+    await expect(decodeSave(new ArrayBuffer(5), extractionContext)).rejects.toMatchObject({ code: 'format', diagnostic: {
+        subcode: 'header-too-short', phase: 'header', decodedBytes: 0, decodedLimitBytes: MAX_DECODED_SAVE_BYTES,
+    } });
+});
+
 it.each([
-    ['compression method', 0x79, 0], ['window size', 0x88, 0], ['preset dictionary', 0x78, 0x20],
-] as const)('rejects an unsupported zlib %s even with a correct header checksum', async (_name, cmf, flags) => {
+    ['zlib-method', 0x79, 0], ['zlib-window-size', 0x88, 0], ['zlib-preset-dictionary', 0x78, 0x20],
+] as const)('reports %s even with a correct header checksum', async (subcode, cmf, flags) => {
     const bytes = new Uint8Array(encode(saveFixture(), MAX_DECODED_SAVE_BYTES + 1));
     bytes[4] = cmf;
     bytes[5] = flags + (31 - ((cmf << 8) + flags) % 31) % 31;
-    await expect(decodeSave(bytes.buffer, extractionContext)).rejects.toMatchObject({ code: 'format' });
+    await expect(decodeSave(bytes.buffer, extractionContext)).rejects.toMatchObject({ code: 'format', diagnostic: { subcode } });
 });
 
 it('rejects a zlib header checksum error before checking the declared size', async () => {
     const bytes = new Uint8Array(encode(saveFixture(), MAX_DECODED_SAVE_BYTES + 1));
     bytes[5] ^= 1;
-    await expect(decodeSave(bytes.buffer, extractionContext)).rejects.toMatchObject({ code: 'format' });
+    await expect(decodeSave(bytes.buffer, extractionContext)).rejects.toMatchObject({
+        code: 'format', diagnostic: { subcode: 'zlib-header-checksum' },
+    });
 });
 
 it.each([0, 1, 6, 9])('accepts valid zlib headers at compression level %s', async level => {
