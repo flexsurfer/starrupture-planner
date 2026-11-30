@@ -45,7 +45,8 @@ corporation unlocks. Use it in your browser or run it locally.
 - Search and filter buildings, toggle map layers, and use level controls to
   inspect stacked or overlapping structures.
 - Review Core summaries and storage inventories, including quantities,
-  capacity, and storage shared across Cores.
+  capacity, and storage shared across Cores. The **Personal storage** tab lists
+  each habitat’s lockers, their custom names, and the items inside.
 - Explore **Factory plans** for power networks with final products, compare
   installed buildings with requirements, and open the results as a multi-target plan.
 

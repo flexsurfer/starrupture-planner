@@ -4,6 +4,24 @@ export interface SaveSnapshot {
     gameData: { version: string; revision: string };
     savedAt: string | null;
     cores: SaveCore[];
+    /** Absent on workspaces imported before locker capture. */
+    personalStorage?: PersonalLocker[];
+}
+
+export interface LockerHabitat {
+    id: number;
+    type: 'habitat' | 'habitat_large' | 'hub';
+    name: string | null;
+}
+
+export interface PersonalLocker {
+    id: number;
+    type: 'regular' | 'large' | 'built-in';
+    name: string | null;
+    habitat: LockerHabitat | null;
+    /** Catalog IDs, or short game asset names for uncatalogued personal items. */
+    items: Record<string, number>;
+    complete: boolean;
 }
 
 export interface SaveCore {

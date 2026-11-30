@@ -17,7 +17,10 @@ The parser retains a compact projection of the existing analyzer's inputs:
 known building positions/configuration fragments, Core identity/bounds, names,
 network IDs, Core levels, transport links, and timestamp. Placement and bounds
 fragments are retained only for Cores, crafting fragments for recipe consumers,
-and inventory fragments for storage buildings and launchers. Fragment size/count
+and inventory fragments for storage buildings, personal lockers and launchers.
+For each locker, the parser keeps its back socket and direct stability neighbours.
+The analyzer resolves a habitat or Starting Hub by entity ID. An ambiguous or
+missing link leaves the locker visible under Unknown habitat. Fragment size/count
 validation still runs before this filtering.
 
 Names and network IDs are retained only for imported entities, and levels only

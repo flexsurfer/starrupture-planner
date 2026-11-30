@@ -22,14 +22,20 @@ export function inventoryItemId(value: string | undefined, items: ReadonlyMap<st
 interface Stack { id: string; count: number }
 
 /** Null is an empty slot. Undefined means an occupied slot could not be read. */
-function readStack(raw: string | undefined, context: SaveDecodeContext): Stack | null | undefined {
+function readStack(raw: string | undefined, context: SaveDecodeContext, personal: boolean): Stack | null | undefined {
     if (raw === undefined) return null;
     const item = structFields(raw);
     const rawCount = item?.get('Count') ?? '';
     const count = /^\d+$/.test(rawCount) ? Number(rawCount) : NaN;
     if (count === 0) return null;
-    const id = inventoryItemId(item?.get('ItemDataBase'), context.mappings.items);
-    return id && context.itemIds.has(id) && isStorageQuantity(count) ? { id, count } : undefined;
+    const value = item?.get('ItemDataBase');
+    const id = inventoryItemId(value, context.mappings.items);
+    if (!isStorageQuantity(count)) return;
+    if (id && context.itemIds.has(id)) return { id, count };
+    if (personal && value?.startsWith('"/Game/Chimera/')) {
+        const assetName = /\.Default__(I_[\w-]{1,126})_C'"$/.exec(value)?.[1];
+        if (assetName) return { id: assetName, count };
+    }
 }
 
 function addSlotSpace(space: SaveStorageSpace, fields: ReadonlyMap<string, string>, stack: Stack | null, context: SaveDecodeContext): boolean {
@@ -62,14 +68,14 @@ function addSlotSpace(space: SaveStorageSpace, fields: ReadonlyMap<string, strin
     return true;
 }
 
-export function readStorageInventory(fragments: string[], context: SaveDecodeContext): SaveStorageConfiguration {
+export function readStorageInventory(fragments: string[], context: SaveDecodeContext, mode: 'building' | 'personal' = 'building'): SaveStorageConfiguration {
     const slots = inventorySlots(fragments, 'MainInventoryContainer');
     const totals = new Map<string, number>();
     let complete = slots !== null;
-    let space: SaveStorageSpace | null = slots === null ? null : { freeByItem: Object.create(null), flexibleSlots: 0, unrestrictedSlots: 0 };
+    let space: SaveStorageSpace | null = slots === null || mode === 'personal' ? null : { freeByItem: Object.create(null), flexibleSlots: 0, unrestrictedSlots: 0 };
     for (const slot of slots ?? []) {
         const fields = structFields(slot);
-        const stack = readStack(fields?.get('Item'), context);
+        const stack = readStack(fields?.get('Item'), context, mode === 'personal');
         if (!fields || stack === undefined) {
             complete = false;
             space = null;

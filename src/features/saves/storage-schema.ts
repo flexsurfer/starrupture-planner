@@ -64,6 +64,11 @@ const configuration: Parser<SaveBuildingConfiguration> = value => {
         default: return object({ kind: oneOf('receiver', 'other') })(value);
     }
 };
+const personalLockers = array(object({
+    id: integer, name: nullable(text), type: oneOf('regular', 'large', 'built-in'),
+    habitat: nullable(object({ id: integer, name: nullable(text), type: oneOf('habitat', 'habitat_large', 'hub') })),
+    items: record(storageQuantity, 1000), complete: value => typeof value === 'boolean' ? value : invalid(),
+}));
 const snapshotParser: Parser<SaveSnapshot> = object({
     schemaVersion: oneOf(1),
     gameData: object({ version: value => typeof value === 'string' && isValidDataVersion(value) ? value : invalid(),
@@ -78,8 +83,10 @@ const snapshotParser: Parser<SaveSnapshot> = object({
 /** Whitelist and detach at import/hydration boundaries; enforce references before adoption. */
 export function normalizeSaveSnapshot(value: unknown): SaveSnapshot {
     const snapshot = snapshotParser(value);
+    const lockers = (value as Record<string, unknown>).personalStorage;
+    if (lockers !== undefined) snapshot.personalStorage = personalLockers(lockers);
     const buildings = snapshot.cores.flatMap(core => core.buildings);
-    const entities = [...snapshot.cores, ...buildings];
+    const entities = [...snapshot.cores, ...buildings, ...(snapshot.personalStorage ?? [])];
     if (entities.length > 100_000 || new Set(entities.map(entity => entity.id)).size !== entities.length) invalid();
     const byId = new Map(buildings.map(building => [building.id, building]));
     const receivers = new Set<number>();
@@ -171,6 +178,9 @@ export const normalizeSavesSelections = record<SaveWorkspaceSelection>(object({ 
 /** Check new imports/selections against loaded state, separately from storage hydration. */
 export function validateSaveSnapshotCatalog(snapshot: SaveSnapshot, version: string, data: SaveGameData): void {
     if (!data.metadata || snapshot.gameData.version !== version || snapshot.gameData.revision !== data.metadata.revision) return invalid();
+    for (const locker of snapshot.personalStorage ?? []) {
+        if (Object.keys(locker.items).some(id => !data.items.has(id) && !/^I_[\w-]+$/.test(id))) invalid();
+    }
     for (const building of snapshot.cores.flatMap(core => core.buildings)) {
         const config = building.configuration;
         if (!data.buildings.has(building.buildingTypeId) || data.metadata.kinds[building.buildingTypeId] !== config.kind) invalid();

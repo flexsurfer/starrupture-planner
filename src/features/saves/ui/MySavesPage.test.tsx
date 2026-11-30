@@ -117,6 +117,32 @@ it.each(['Import your save', 'Update'])('hides the workspace action “%s” on 
     expect(await screen.findByRole('button', { name: action })).toBeEnabled();
 });
 
+it('finds items beyond the locker preview and clears back to the habitat cards', async () => {
+    await setup();
+    await interact(() => { fireEvent.click(screen.getByRole('button', { name: 'Try a demo factory' })); });
+    await interact(() => { fireEvent.click(screen.getByRole('tab', { name: 'Personal storage' })); });
+    const search = screen.getByRole('searchbox', { name: 'Find item' });
+    expect(screen.queryByText('Star Tears')).toBeNull();
+    fireEvent.change(search, { target: { value: ' tEaRs ' } });
+    const result = within(await screen.findByRole('article', { name: 'Personal Storage #611524' }));
+    expect(result.getByRole('row', { name: 'Star Tears 5' })).toBeVisible();
+    expect(result.getAllByRole('rowheader')).toHaveLength(1);
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.queryByRole('heading', { name: 'Habitat #417717' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Habitat #611473' })).toBeVisible();
+    fireEvent.change(search, { target: { value: 'gem' } });
+    const gems = within(await screen.findByRole('article', { name: 'Personal Storage #611526' }));
+    expect(gems.getAllByRole('rowheader').length).toBeGreaterThan(5);
+    expect(gems.queryByRole('button')).toBeNull();
+    fireEvent.change(search, { target: { value: 'missing item' } });
+    expect(await screen.findByText('No matching items.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue('');
+    expect(screen.getByRole('heading', { name: 'Habitat #417717' })).toBeVisible();
+    expect(screen.queryByText('Star Tears')).toBeNull();
+});
+
 it('lets a first visitor explore the demo and replace it with their own save', async () => {
     const { runtime } = await setup();
     const harness = createUkladTestHarness(runtime);
@@ -126,6 +152,10 @@ it('lets a first visitor explore the demo and replace it with their own save', a
     expect(screen.getByText('Sample data. Import your save to explore your own factory.')).toBeVisible();
     const demo = harness.getSubscriptionValue([appIds.subscriptions.SAVES_ACTIVE_WORKSPACE])!;
     expect(demo.isDemo).toBe(true);
+    await interact(() => { fireEvent.click(screen.getByRole('tab', { name: 'Personal storage' })); });
+    expect(screen.getByRole('heading', { name: 'Habitat #417717' })).toBeVisible();
+    const locker = within(screen.getByRole('article', { name: 'Personal Storage #417779' }));
+    expect(locker.getByRole('row', { name: /Basic Building Material.*18,000/ })).toBeVisible();
     await interact(() => { fireEvent.click(screen.getByRole('tab', { name: 'Storage' })); });
     expect(screen.getByText('All storage was full when the game was saved.')).toBeVisible();
     expect(screen.queryByRole('heading', { name: 'Storage' })).toBeNull();
@@ -607,7 +637,7 @@ it('shows storage quantities by Core and replaces them when a save is updated', 
     expect(workshop.queryByText(/53 items/)).toBeNull();
 });
 
-it('expands and collapses the item list in just the selected storage card', async () => {
+it('previews rows per storage card and filters the full inventory by item name', async () => {
     const save = storageFixture();
     const slots = [...extractionContext.mappings.items.keys()].slice(0, 12)
         .map(asset => `(Item=(ItemDataBase="${asset}",Count=1))`);
@@ -629,6 +659,24 @@ it('expands and collapses the item list in just the selected storage card', asyn
     expect(unassigned.getByRole('button', { name: 'Show 3 more', expanded: false })).toBeVisible();
     fireEvent.click(shared.getByRole('button', { name: 'Show less', expanded: true }));
     expect(shared.getAllByRole('rowheader')).toHaveLength(5);
+
+    const search = screen.getByRole('searchbox', { name: 'Find item' });
+    expect(shared.queryByRole('rowheader', { name: 'Calcium Powder' })).toBeNull();
+    fireEvent.change(search, { target: { value: '  cIuM PoW  ' } });
+    expect(await shared.findByRole('rowheader', { name: 'Calcium Powder' })).toBeVisible();
+    expect(shared.getAllByRole('rowheader')).toHaveLength(1);
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    fireEvent.change(search, { target: { value: 'a' } });
+    expect(shared.getAllByRole('rowheader').length).toBeGreaterThan(5);
+    expect(shared.queryByRole('button')).toBeNull();
+    fireEvent.change(search, { target: { value: 'missing material' } });
+    expect(screen.getByText('No matching items.')).toBeVisible();
+    expect(screen.queryAllByRole('article')).toHaveLength(0);
+    fireEvent.keyDown(search, { key: 'Escape' });
+    expect(search).toHaveValue('');
+    const restored = within(screen.getByRole('article', { name: 'Shared across Workshop + Core 2' }));
+    expect(restored.getAllByRole('rowheader')).toHaveLength(5);
+    expect(restored.getByRole('button', { name: 'Show 7 more' })).toBeVisible();
 });
 
 it('supports keyboard navigation across all save views and their empty states', async () => {
@@ -645,10 +693,16 @@ it('supports keyboard navigation across all save views and their empty states', 
     expect(plans).toHaveFocus();
     expect(screen.getByRole('tabpanel', { name: 'Factory plans' })).toHaveTextContent('No power networks with final products were found in this save.');
     await interact(() => { fireEvent.keyDown(plans, { key: 'ArrowLeft' }); });
+    const personal = screen.getByRole('tab', { name: 'Personal storage' });
+    expect(personal).toHaveFocus();
+    expect(screen.getByRole('tabpanel', { name: 'Personal storage' })).toHaveTextContent('No personal storage found in this save.');
+    await interact(() => { fireEvent.keyDown(personal, { key: 'ArrowLeft' }); });
     expect(storage).toHaveFocus();
     expect(storage).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText('No storage buildings found in this save.')).toBeVisible();
     await interact(() => { fireEvent.keyDown(storage, { key: 'ArrowRight' }); });
+    expect(personal).toHaveFocus();
+    await interact(() => { fireEvent.keyDown(personal, { key: 'ArrowRight' }); });
     expect(plans).toHaveFocus();
     await interact(() => { fireEvent.keyDown(plans, { key: 'ArrowRight' }); });
     expect(map).toHaveFocus();

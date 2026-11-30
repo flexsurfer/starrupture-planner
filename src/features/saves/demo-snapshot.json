@@ -2024,5 +2024,367 @@
         }
       ]
     }
+  ],
+  "personalStorage": [
+    {
+      "id": 417779,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "basic_building": 18000
+      },
+      "complete": true
+    },
+    {
+      "id": 417780,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "intermediate_building": 3370
+      },
+      "complete": true
+    },
+    {
+      "id": 611524,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_AquaBlockCapsules": 1,
+        "I_AquaFluid": 3,
+        "I_Figler": 2,
+        "I_CalorieBar": 4,
+        "I_NutriBar": 6,
+        "I_SerpentSticks": 1,
+        "I_AntidoteGel": 2,
+        "I_StarTears": 5,
+        "I_Glowcap": 38,
+        "I_Grubbler": 14,
+        "I_CalorieStimShards": 3,
+        "I_NutriGel": 15,
+        "I_AquaGel": 3,
+        "I_CalorieFluid": 1,
+        "I_Purfins": 21
+      },
+      "complete": true
+    },
+    {
+      "id": 611525,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_Purplant": 18,
+        "I_ClearCapsules": 5,
+        "I_EnergyBoostCapsules": 2,
+        "I_EnergyBoostChew": 5,
+        "I_HealthShards": 1,
+        "I_AntidoteFluid": 1,
+        "I_AquaBar": 3,
+        "I_CalorieBlockCapsules": 1,
+        "I_NutriChew": 4,
+        "I_RegenCapsules": 2,
+        "I_CalorieChew": 4
+      },
+      "complete": true
+    },
+    {
+      "id": 611526,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_CaloriesLossGem": 1,
+        "I_NegativeStatsGainGem": 1,
+        "I_DodgeCostGem": 1,
+        "I_DeathItemLossGem": 1,
+        "I_SlideStaminaRegenGemT3": 1,
+        "I_SlideStaminaRegenGem": 1,
+        "I_DoubleJumpCostGemT3": 1,
+        "I_FogOfWarRadiusGemT2": 1,
+        "I_StaminaRegenGem": 1,
+        "I_MaxHealthSurvivalGemT2": 1,
+        "I_MiningDamageGemT3": 1,
+        "I_EnemyRewardDropGem": 2,
+        "I_FriendlyFireGemT3": 1,
+        "I_ReviveDurationGemT2": 1
+      },
+      "complete": true
+    },
+    {
+      "id": 611527,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "standard_ammo": 5400
+      },
+      "complete": true
+    },
+    {
+      "id": 611528,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_ReviveStatsGemT2": 1,
+        "I_ToolCooldownGemT2": 1,
+        "I_DeathItemLossGem": 1,
+        "I_WeaponSwapSpeedGemT2": 1,
+        "I_ShieldCooldownGem": 1,
+        "I_MaxShieldGemT2": 1
+      },
+      "complete": true
+    },
+    {
+      "id": 611529,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "standard_ammo": 2034
+      },
+      "complete": true
+    },
+    {
+      "id": 611532,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 611533,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 611534,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 611535,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_MeteorCore": 85
+      },
+      "complete": true
+    },
+    {
+      "id": 611536,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "standard_ammo": 859
+      },
+      "complete": true
+    },
+    {
+      "id": 611537,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 611473,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "electromagnetic_coil": 1
+      },
+      "complete": true
+    },
+    {
+      "id": 820748,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "standard_ammo": 2372
+      },
+      "complete": true
+    },
+    {
+      "id": 820787,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 820807,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "powder_wolfram": 1772
+      },
+      "complete": true
+    },
+    {
+      "id": 820830,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "basic_building": 1987
+      },
+      "complete": true
+    },
+    {
+      "id": 820845,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 820861,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 820890,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 1174857,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {
+        "I_ArmoryToken": 154
+      },
+      "complete": true
+    },
+    {
+      "id": 1174874,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    },
+    {
+      "id": 1174892,
+      "name": null,
+      "type": "regular",
+      "habitat": {
+        "id": 417717,
+        "name": null,
+        "type": "habitat"
+      },
+      "items": {},
+      "complete": true
+    }
   ]
 }

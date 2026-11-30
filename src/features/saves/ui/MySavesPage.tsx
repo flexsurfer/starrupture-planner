@@ -12,11 +12,12 @@ import { SaveCoreDialog } from './SaveCoreDialog';
 import { SaveMap } from './SaveMap';
 import { SavePowerNetworks } from './SavePowerNetworks';
 import { SaveFactoryPlans } from './SaveFactoryPlans';
+import { SavePersonalStorage } from './SavePersonalStorage';
 import { SaveStorage } from './SaveStorage';
 import './SaveReports.css';
 
 const viewLabels: Record<SaveView, MessageKey> = {
-    map: 'Map', overview: 'Overview', 'power-networks': 'Power networks', storage: 'Storage', 'factory-plans': 'Factory plans',
+    map: 'Map', overview: 'Overview', 'power-networks': 'Power networks', storage: 'Storage', 'personal-storage': 'Personal storage', 'factory-plans': 'Factory plans',
 };
 
 function SaveOverview({ workspace, disabled, supportsSaveImport, mappingsOutdated }: {
@@ -75,6 +76,7 @@ function SaveOverview({ workspace, disabled, supportsSaveImport, mappingsOutdate
             {view === 'map' && <SaveMap workspace={workspace} initialCoreId={mapSelections[workspace.id] ?? null} onOpenCore={openCore} />}
             {view === 'power-networks' && <SavePowerNetworks networks={overview?.powerNetworks ?? []} onOpenCore={openCore} />}
             {view === 'storage' && <SaveStorage workspaceId={workspace.id} />}
+            {view === 'personal-storage' && <SavePersonalStorage workspaceId={workspace.id} />}
             {view === 'factory-plans' && <SaveFactoryPlans workspaceId={workspace.id} />}
             {view === 'overview' && <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,23rem),1fr))] auto-rows-auto items-stretch gap-4">
                 {overview?.cores.map(coreOverview => <SaveCoreCard key={coreKey(coreOverview.core)} workspace={workspace} coreOverview={coreOverview}

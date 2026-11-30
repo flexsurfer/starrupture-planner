@@ -4,6 +4,8 @@ import type { AppContracts } from '@/app/uklad/contracts';
 import { createSaveGameData } from './game-data';
 import { buildSaveOverview } from './overview';
 import { buildFactoryPlans, getFactoryPlanBuildingRows } from './factory-plans';
+import { filterLockerGroups, groupPersonalStorage } from './personal-storage';
+import { filterStorageCards } from './filter-storage-cards';
 import { groupStorageInventory } from './storage-inventory';
 import { buildSaveMap } from './map';
 import { filterSaveMap, mapBuildingTypes } from './map-filter';
@@ -47,9 +49,18 @@ export const registerSavesSubscriptions: UkladModule<UkladRegistrar<AppContracts
     registrar.regSub(appIds.subscriptions.SAVES_OVERVIEW,
         id => [[appIds.subscriptions.SAVES_WORKSPACE_BY_ID, id], [appIds.subscriptions.SAVES_GAME_DATA]],
         ([workspace, data]) => workspace ? buildSaveOverview(workspace, data) : null);
+    registrar.regSub(appIds.subscriptions.SAVES_PERSONAL_STORAGE,
+        id => [[appIds.subscriptions.SAVES_OVERVIEW, id], [appIds.subscriptions.SAVES_GAME_DATA]],
+        ([overview, data]) => overview ? groupPersonalStorage(overview, data) : []);
+    registrar.regSub(appIds.subscriptions.SAVES_PERSONAL_STORAGE_SEARCH,
+        id => [[appIds.subscriptions.SAVES_PERSONAL_STORAGE, id]],
+        ([groups], _id, query) => filterLockerGroups(groups ?? [], query));
     registrar.regSub(appIds.subscriptions.SAVES_STORAGE_GROUPS,
         id => [[appIds.subscriptions.SAVES_OVERVIEW, id], [appIds.subscriptions.SAVES_GAME_DATA]],
         ([overview, data]) => overview ? groupStorageInventory(overview, data) : []);
+    registrar.regSub(appIds.subscriptions.SAVES_STORAGE_SEARCH,
+        id => [[appIds.subscriptions.SAVES_STORAGE_GROUPS, id]],
+        ([groups], _id, query) => filterStorageCards(groups ?? [], query));
     registrar.regSub(appIds.subscriptions.SAVES_FACTORY_PLANS,
         id => [[appIds.subscriptions.SAVES_OVERVIEW, id], [appIds.subscriptions.SAVES_GAME_DATA],
             [appIds.subscriptions.APP_DATA_VERSION], [appIds.subscriptions.UI_GAME_DATA_LOAD_PENDING]],

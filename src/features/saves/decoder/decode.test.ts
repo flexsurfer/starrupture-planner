@@ -80,7 +80,7 @@ it('decodes the supported container directly into the app snapshot', async () =>
     const snapshot = await decodeSave(encode(saveFixture()), extractionContext);
     expect(snapshot).toEqual(analyzeSave(saveFixture(), extractionContext));
     expect(snapshot.cores.map(core => core.buildings.map(building => building.id))).toEqual([[10], [11]]);
-    expect(Object.keys(snapshot).sort()).toEqual(['cores', 'gameData', 'savedAt', 'schemaVersion']);
+    expect(Object.keys(snapshot).sort()).toEqual(['cores', 'gameData', 'personalStorage', 'savedAt', 'schemaVersion']);
 });
 it('preserves the analyzer diagnostic through decompression and distinguishes long names from timestamps', async () => {
     for (const field of ['name', 'timestamp'] as const) {

@@ -3,10 +3,10 @@ import { assertSaveImportLimit, SaveImportError, type SaveImportComplexityDiagno
 import { MAX_SAVE_ACTIVE_KEY_CHARS, MAX_SAVE_POWER_NETWORK_RECORDS, MAX_SAVE_PROJECTION_CHARS } from '../import-limits';
 import type { SaveDecodeContext } from './types';
 import { createJsonTokenizer } from './json-tokens';
+import { backSocket, hubAsset, linkHandles, lockerType, record } from './personal-storage';
 import { entityId, handle } from './handles';
 
 type RecordValue = Record<string, unknown>;
-const record = (value: unknown): RecordValue | null => value !== null && typeof value === 'object' && !Array.isArray(value) ? value as RecordValue : null;
 const dictionary = (): RecordValue => Object.create(null) as RecordValue;
 const scalar = (value: unknown) => typeof value === 'string' || typeof value === 'number' ? value : null;
 
@@ -15,7 +15,10 @@ const networkPath = '$.itemData.Mass.electricitySubsystemState.nodeData';
 const namePath = '$.itemData.CrBuildingCustomNameSubsystem.customNames';
 const levelPath = '$.itemData.BaseCoreReplicationHelperSaveData.baseCoreSaveData';
 const transportPath = '$.itemData.CrPackageTransportReplicator.senderConnections';
-const collectionPaths = [entityPath, networkPath, namePath, levelPath, transportPath];
+const stabilityPath = '$.itemData.Mass.stabilitySubsystemState';
+const socketPath = stabilityPath + '.customConnectionData';
+const neighbourPath = stabilityPath + '.graphData.neighbours';
+const collectionPaths = [socketPath, neighbourPath, entityPath, networkPath, namePath, levelPath, transportPath];
 const collectionDiagnostics: Record<string, SaveImportComplexityDiagnostic['subcode']> = {
     [entityPath]: 'entity-records', [networkPath]: 'power-network-records', [namePath]: 'custom-name-records',
     [levelPath]: 'core-level-records', [transportPath]: 'transport-records',
@@ -30,21 +33,22 @@ const MAX_OBJECT_KEYS = 1_000_000;
 const MAX_RETAINED_RECORDS = 100_000;
 
 /** Retain analyzer inputs only; discard unrelated records and fragments. */
-function projectEntity(value: unknown, context: SaveDecodeContext): { value: RecordValue; isCore: boolean } | undefined {
+function projectEntity(value: unknown, context: SaveDecodeContext): { value: RecordValue; isCore: boolean; isLocker: boolean } | undefined {
     const entity = record(value), spawn = record(entity?.spawnData);
     const asset = spawn?.entityConfigDataPath;
     if (typeof asset !== 'string') return;
     assertSaveImportLimit('entity-asset-chars', asset.length, 2048);
     const mapping = context.mappings.buildings.get(asset);
-    if (!mapping || !context.buildingIds.has(mapping.id)) return;
+    const isLocker = lockerType(asset) !== undefined;
+    if (!isLocker && asset !== hubAsset && (!mapping || !context.buildingIds.has(mapping.id))) return;
     const fragments = Array.isArray(entity?.fragmentValues) ? entity.fragmentValues.filter((entry): entry is string => typeof entry === 'string') : [];
     assertSaveImportLimit('entity-fragment-count', fragments.length, 4096);
     for (const fragment of fragments) assertSaveImportLimit('entity-fragment-chars', fragment.length, 1024 * 1024);
     const point = record(record(spawn?.transform)?.translation);
-    const isCore = mapping.role === 'core';
-    const needsInventory = !isCore && (context.storageBuildingIds.has(mapping.id) || mapping.role === 'launcher');
-    const needsRecipe = !isCore && (Boolean(mapping.extractor) || context.mappings.recipes.has(mapping.id));
-    return { isCore, value: {
+    const isCore = mapping?.role === 'core';
+    const needsInventory = isLocker || (mapping && (context.storageBuildingIds.has(mapping.id) || mapping.role === 'launcher'));
+    const needsRecipe = mapping && !isCore && (Boolean(mapping.extractor) || context.mappings.recipes.has(mapping.id));
+    return { isCore, isLocker, value: {
         spawnData: { entityConfigDataPath: asset, transform: { translation: { x: scalar(point?.x), y: scalar(point?.y), z: scalar(point?.z) } } },
         fragmentValues: fragments.filter(fragment =>
             (isCore && (fragment.startsWith('/Script/AuActorPlacement.AuAPMassFragment(')
@@ -68,9 +72,11 @@ interface Container {
 /** Select complete records, release them immediately, then analyze the compact projection. */
 export function createSaveJsonParser(context: SaveDecodeContext) {
     const entities = dictionary(), nodes = dictionary(), names = dictionary(), connections = dictionary();
+    const sockets = dictionary(), neighbours = dictionary();
+    const lockerKeys = new Set<string>();
     const levels: unknown[] = [];
     const projection: RecordValue = { itemData: {
-        Mass: { entities, electricitySubsystemState: { nodeData: nodes } },
+        Mass: { entities, stabilitySubsystemState: { customConnectionData: sockets, graphData: { neighbours } }, electricitySubsystemState: { nodeData: nodes } },
         CrBuildingCustomNameSubsystem: { customNames: names },
         BaseCoreReplicationHelperSaveData: { baseCoreSaveData: levels },
         CrPackageTransportReplicator: { senderConnections: connections },
@@ -119,10 +125,12 @@ export function createSaveJsonParser(context: SaveDecodeContext) {
         entitiesComplete = true;
         pruneMetadata(networks, entityIds, networkRecord);
         pruneMetadata(coreLevels, coreIds, levelRecord);
-        for (const key of Object.keys(names)) {
-            if (Object.hasOwn(entities, key)) continue;
-            projectionChars -= projectedChars(key, names[key]);
-            delete names[key];
+        for (const target of [names, sockets, neighbours]) {
+            for (const key of Object.keys(target)) {
+                if (target === names ? Object.hasOwn(entities, key) : lockerKeys.has(key)) continue;
+                projectionChars -= projectedChars(key, target[key]);
+                delete target[key];
+            }
         }
     };
 
@@ -195,13 +203,26 @@ export function createSaveJsonParser(context: SaveDecodeContext) {
         const source = record(value);
         const entity = path === entityPath ? projectEntity(value, context) : undefined;
         if (path === entityPath && !entity) return;
+        // The object-key budget already bounds each stability map, including discarded entries.
+        if (path === socketPath || path === neighbourPath) {
+            if (entityId(String(key)) === null || (entitiesComplete && !lockerKeys.has(String(key)))) return;
+            const handles = linkHandles(path === socketPath ? backSocket(source) : source);
+            if (handles.length) {
+                const links = { values: handles.map(iD => ({ iD })) };
+                if (path === socketPath) retain(sockets, String(key), { socketConnections: { backSocket: links } });
+                else retain(neighbours, String(key), links);
+            }
+            return;
+        }
         const count = (counts.get(path) ?? 0) + 1;
         // Source metadata is bounded even if it is invalid, irrelevant, or duplicates a handle.
-        assertSaveImportLimit(collectionDiagnostics[path], count, path === networkPath ? MAX_SAVE_POWER_NETWORK_RECORDS : MAX_RETAINED_RECORDS);
+        const limit = path === networkPath ? MAX_SAVE_POWER_NETWORK_RECORDS : MAX_RETAINED_RECORDS;
+        assertSaveImportLimit(collectionDiagnostics[path], count, limit);
         counts.set(path, count);
         switch (path) {
             case entityPath: {
                 retain(entities, String(key), entity!.value);
+                if (entity!.isLocker) lockerKeys.add(String(key));
                 const id = entityId(String(key));
                 if (id !== null) { entityIds.add(id); if (entity!.isCore) coreIds.add(id); }
                 break;

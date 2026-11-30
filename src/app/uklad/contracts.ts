@@ -63,6 +63,7 @@ import type { SaveImportDiagnostic, SaveImportErrorCode } from '@/features/saves
 import type { SaveImportMetrics, SaveImportTelemetry } from '@/features/saves/import-telemetry';
 import type { SaveMapViewport, SaveView, SaveImportRequest, SaveImportState, SaveWorkspace, SaveWorkspaceSelection, SaveStorageError } from '@/features/saves/types';
 import type { SaveCoreOverview, SaveOverview } from '@/features/saves/overview';
+import type { LockerGroup } from '@/features/saves/personal-storage';
 import type { SaveStorageGroup } from '@/features/saves/storage-inventory';
 
 export interface ConfirmationDialogOptions {
@@ -345,6 +346,9 @@ export interface AppContracts extends UkladContracts {
         [appIds.subscriptions.SAVES_ACTIVE_WORKSPACE]: { params: []; result: SaveWorkspace | null };
         [appIds.subscriptions.SAVES_WORKSPACE_BY_ID]: { params: [workspaceId: string]; result: SaveWorkspace | null };
         [appIds.subscriptions.SAVES_OVERVIEW]: { params: [workspaceId: string]; result: SaveOverview | null };
+        [appIds.subscriptions.SAVES_PERSONAL_STORAGE_SEARCH]: { params: [workspaceId: string, query: string]; result: LockerGroup[] };
+        [appIds.subscriptions.SAVES_PERSONAL_STORAGE]: { params: [workspaceId: string]; result: LockerGroup[] | null };
+        [appIds.subscriptions.SAVES_STORAGE_SEARCH]: { params: [workspaceId: string, query: string]; result: SaveStorageGroup[] };
         [appIds.subscriptions.SAVES_STORAGE_GROUPS]: { params: [workspaceId: string]; result: SaveStorageGroup[] | null };
         [appIds.subscriptions.SAVES_FACTORY_PLANS]: { params: [workspaceId: string]; result: FactoryPlans | null };
         [appIds.subscriptions.SAVES_FACTORY_PLAN_BUILDING_ROWS]: { params: [workspaceId: string, networkId: number]; result: PlannerStatsBuildingRow[] };

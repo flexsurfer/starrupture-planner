@@ -1,4 +1,5 @@
-import type { SaveBuilding, SaveBuildingConfiguration, SaveCore, SaveSnapshot, SavePosition } from '../snapshot';
+import type { LockerHabitat, PersonalLocker, SaveBuilding, SaveBuildingConfiguration, SaveCore, SaveSnapshot, SavePosition } from '../snapshot';
+import { backSocket, hubAsset, linkHandles, lockerType, record } from './personal-storage';
 import { fragmentFields } from './fragments';
 import { readCoreBounds } from './core-bounds';
 import { readLauncherItem } from './launchers';
@@ -11,7 +12,6 @@ import { entityId, handle } from './handles';
 import type { SaveDecodeContext } from './types';
 
 type RecordValue = Record<string, unknown>;
-const record = (value: unknown): RecordValue | null => value !== null && typeof value === 'object' && !Array.isArray(value) ? value as RecordValue : null;
 const number = (value: unknown): number | null => typeof value === 'number' && Number.isFinite(value) ? value : null;
 function text(value: unknown, subcode: SaveImportComplexityDiagnostic['subcode'], max = 512): string | null {
     if (typeof value !== 'string' || !value.length) return null;
@@ -127,19 +127,34 @@ export function analyzeSave(value: unknown, context: SaveDecodeContext): SaveSna
     const levels = coreLevels(itemData);
     const cores: SaveCore[] = [];
     const buildings: SaveBuilding[] = [];
+    const personalStorage: PersonalLocker[] = [];
+    const habitats = new Map<number, LockerHabitat>();
     const ids = new Set<number>();
     for (const [key, value] of entries) {
         const entity = record(value), spawn = record(entity?.spawnData);
         const asset = text(spawn?.entityConfigDataPath, 'entity-asset-chars', 2048);
         const mapping = asset ? context.mappings.buildings.get(asset) : undefined;
-        if (!mapping || !context.buildingIds.has(mapping.id)) continue;
+        const locker = asset && lockerType(asset);
+        if (!locker && asset !== hubAsset && (!mapping || !context.buildingIds.has(mapping.id))) continue;
         const id = entityId(key);
-        if (id === null || ids.has(id)) throw new SaveImportError(mapping.role === 'core' ? 'core-identity' : 'structure');
+        if (id === null || ids.has(id)) throw new SaveImportError(mapping?.role === 'core' ? 'core-identity' : 'structure');
         ids.add(id);
         const fragments = Array.isArray(entity?.fragmentValues) ? entity.fragmentValues.filter((value): value is string => typeof value === 'string') : [];
         assertSaveImportLimit('entity-fragment-count', fragments.length, 4096);
         for (const fragment of fragments) assertSaveImportLimit('entity-fragment-chars', fragment.length, 1024 * 1024);
-        const common = { id, name: text(names?.[key], 'building-name-chars'), powerNetworkId: networks.get(id) ?? null,
+        const name = text(names?.[key], 'building-name-chars');
+        if (locker) {
+            const { items, complete } = readStorageInventory(fragments, context, 'personal');
+            personalStorage.push({ id, name, type: locker, habitat: null, items, complete });
+            continue;
+        }
+        if (asset === hubAsset) {
+            habitats.set(id, { id, name, type: 'hub' });
+        } else if (mapping?.id === 'habitat' || mapping?.id === 'habitat_large') {
+            habitats.set(id, { id, name, type: mapping.id });
+        }
+        if (!mapping || !context.buildingIds.has(mapping.id)) continue;
+        const common = { id, name, powerNetworkId: networks.get(id) ?? null,
             position: position(record(spawn?.transform)?.translation) };
         if (mapping.role === 'core') {
             const core: SaveCore = { ...common, spawnTimeSeconds: spawnTime(fragments), level: levels.get(id) ?? null,
@@ -163,7 +178,20 @@ export function analyzeSave(value: unknown, context: SaveDecodeContext): SaveSna
         }
         nearest.buildings.push(entry);
     }
+    const stability = record(mass.stabilitySubsystemState);
+    const connections = record(stability?.customConnectionData);
+    const neighbours = record(record(stability?.graphData)?.neighbours);
+    for (const locker of personalStorage) {
+        const key = `(ID=${locker.id})`;
+        for (const link of [backSocket(connections?.[key]), neighbours?.[key]]) {
+            const candidates = new Set(linkHandles(link).filter(id => habitats.has(id)));
+            if (!candidates.size) continue;
+            if (candidates.size === 1) locker.habitat = habitats.get([...candidates][0])!;
+            break;
+        }
+    }
+    personalStorage.sort((a, b) => a.id - b.id);
     connectTransport(itemData, buildings, context);
     return { schemaVersion: 1, gameData: { version: context.dataVersion, revision: context.mappings.mappingRevision },
-        savedAt: text(root.timestamp, 'timestamp-chars'), cores };
+        savedAt: text(root.timestamp, 'timestamp-chars'), cores, personalStorage };
 }

@@ -232,3 +232,30 @@ it('reports the compact projection limit independently of individual fragment an
         subcode: 'projection-chars', actual: expect.any(Number), limit: 64 * 1024 * 1024,
     } }));
 });
+
+it.each([true, false])('preserves locker inventory and explicit habitat links (links first: %s)', linksFirst => {
+    const save = saveFixture();
+    const habitat = saveEntity('Modular/Habitats/HabitatSmall/DA_HabitatSmall.DA_HabitatSmall', 0);
+    const hub = saveEntity('Hub/DA_Hub.DA_Hub', 10);
+    const item = heliumItemAsset.replaceAll('I_HeliumOre', 'I_MeteorCore');
+    const slot = (asset: string, count: number) => `(Item=(ItemDataBase="${asset}",Count=${count}))`;
+    const locker = saveEntity('Interiors/PersonalStorage/DA_PersonalStorage.DA_PersonalStorage', 0, [
+        `/Script/Chimera.CrInventoryFragment(MainInventoryContainer=(Items=(${slot(item, 3)},${slot(item, 5)},${slot(heliumItemAsset, 9)})))`,
+    ]);
+    const entities = { ...save.itemData.Mass.entities, '(ID=15)': habitat, '(ID=16)': hub,
+        '(ID=20)': locker, '(ID=21)': locker, '(ID=22)': locker };
+    const links = (...ids: number[]) => ({ values: ids.map(iD => ({ iD })) });
+    const stabilitySubsystemState = {
+        customConnectionData: { '(ID=20)': { socketConnections: { backSocket: links(15) } } },
+        graphData: { neighbours: { '(ID=21)': links(16, 12), '(ID=22)': links(15, 16) } },
+    };
+    const Mass = linksFirst ? { stabilitySubsystemState, entities } : { entities, stabilitySubsystemState };
+    const input = { itemData: { Mass, CrBuildingCustomNameSubsystem: { customNames: { '(ID=20)': 'Supplies', '(ID=15)': 'Lab' } } } };
+    const snapshot = analyzeSave(parse(JSON.stringify(input), 13), extractionContext);
+    expect(snapshot).toEqual(analyzeSave(input, extractionContext));
+    expect(snapshot.personalStorage).toMatchObject([
+        { id: 20, name: 'Supplies', habitat: { id: 15, name: 'Lab', type: 'habitat' }, items: { I_MeteorCore: 8, helium: 9 }, complete: true },
+        { id: 21, habitat: { id: 16, type: 'hub' } },
+        { id: 22, habitat: null },
+    ]);
+});

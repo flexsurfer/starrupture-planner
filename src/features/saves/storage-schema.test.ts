@@ -127,3 +127,10 @@ it('hydrates saved references before catalogs load and preserves a different val
     workspace.snapshot.gameData.revision = 'invalid';
     expect(() => normalizeSaveWorkspace(workspace)).toThrow();
 });
+
+it('preserves the difference between legacy workspaces and saves with no lockers', () => {
+    const workspace = createSaveWorkspace('one', 'World', analyzeSave(saveFixture(), extractionContext));
+    expect(normalizeSaveWorkspace(workspace).snapshot.personalStorage).toEqual([]);
+    delete workspace.snapshot.personalStorage;
+    expect(normalizeSaveWorkspace(workspace).snapshot).not.toHaveProperty('personalStorage');
+});

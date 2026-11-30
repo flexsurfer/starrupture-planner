@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { useSubscription } from '@/app/uklad/bindings';
 import { appIds } from '@/app/uklad/catalog';
 import { useTranslation, type Translator } from '@/shared/i18n';
 import { ItemImage } from '@/shared/ui';
 import type { SaveStorageGroup } from '../storage-inventory';
+import { StorageItemSearch } from './StorageItemSearch';
 import { useCardTablePreview } from './useCardTablePreview';
 
 const PREVIEW_ITEM_COUNT = 5;
@@ -14,9 +16,9 @@ function spaceNote(space: SaveStorageGroup['space'], t: Translator) {
     return null;
 }
 
-function StorageCard({ group }: { group: SaveStorageGroup }) {
+function StorageCard({ group, filtering }: { group: SaveStorageGroup; filtering: boolean }) {
     const { t, formatNumber } = useTranslation();
-    const { tableId, visibleRows: items, toggleButton } = useCardTablePreview(group.items, PREVIEW_ITEM_COUNT);
+    const { tableId, visibleRows: items, toggleButton } = useCardTablePreview(group.items, filtering ? group.items.length : PREVIEW_ITEM_COUNT);
     const names = group.cores.map(core => core.name ?? t('Core {number}', { number: core.number })).join(' + ');
     const label = group.cores.length > 1 ? t('Shared across {cores}', { cores: names }) : names || t('Unassigned Core');
     const note = spaceNote(group.space, t);
@@ -56,7 +58,7 @@ function StorageCard({ group }: { group: SaveStorageGroup }) {
                     </td>
                 </tr>)}</tbody>
             </table>}
-            {(!group.complete || !group.total) && <p className={`text-xs ${group.complete ? 'text-base-content/65' : 'text-(--save-warning-ink)'}`}>
+            {(group.complete ? !group.total : !filtering) && <p className={`text-xs ${group.complete ? 'text-base-content/65' : 'text-(--save-warning-ink)'}`}>
                 {t(group.complete ? 'Storage is empty.' : 'Some storage quantities could not be read.')}
             </p>}
             {toggleButton}
@@ -67,15 +69,22 @@ function StorageCard({ group }: { group: SaveStorageGroup }) {
 export function SaveStorage({ workspaceId }: { workspaceId: string }) {
     const groups = useSubscription([appIds.subscriptions.SAVES_STORAGE_GROUPS, workspaceId]);
     const { t } = useTranslation();
+    const [query, setQuery] = useState('');
+    const search = query.trim().toLowerCase();
+    const visibleGroups = useSubscription([appIds.subscriptions.SAVES_STORAGE_SEARCH, workspaceId, search]);
     if (!groups?.length) return <p className="py-10 text-center text-sm text-base-content/60">
         {t(groups === null ? 'Import the save again to see its storage quantities.' : 'No storage buildings found in this save.')}
     </p>;
     return <div className="save-report space-y-3">
+        <StorageItemSearch query={query} onChange={setQuery} />
+        {search && groups.some(group => !group.complete) &&
+            <p className="text-xs text-(--save-warning-ink)">{t('Some storage quantities could not be read.')}</p>}
         {groups.every(group => group.space?.status === 'full') && <p role="status" className="flex items-center gap-2 text-xs text-(--save-warning-ink)">
             <span aria-hidden="true">⚠</span>{t('All storage was full when the game was saved.')}
         </p>}
+        {visibleGroups.length === 0 && <p role="status" className="py-6 text-sm text-base-content/65">{t('No matching items.')}</p>}
         <div className="save-report-grid">
-            {groups.map(group => <StorageCard key={group.id} group={group} />)}
+            {visibleGroups.map(group => <StorageCard key={group.id} group={group} filtering={!!search} />)}
         </div>
     </div>;
 }

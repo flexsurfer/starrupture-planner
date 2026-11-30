@@ -279,7 +279,26 @@ describe('headless application E2E', () => {
         expect(demoStorage.value('groups')?.map(group => [group.cores[0].name, group.total])).toEqual([
             ['Wolfram Foundry', 13600], ['Titanium Works', 4400], ['Calcium Refinery', 2400],
         ]);
+        const storageSearch = mountView(scenario, 'Find stored items', {
+            groups: [appIds.subscriptions.SAVES_STORAGE_SEARCH, demoId, '  bUiLdInG MaT  '],
+        } as const);
+        expect(storageSearch.value('groups')).toMatchObject([{ cores: [{ name: 'Wolfram Foundry' }], total: 13600,
+            items: [{ name: 'Basic Building Material', quantity: 12000, availability: { capacity: 12000 } }] }]);
+        storageSearch.unmount();
         demoStorage.unmount();
+        await dispatch(scenario, [appIds.events.SAVES_SELECT_VIEW, 'personal-storage']);
+        const lockers = mountView(scenario, 'Personal storage', { groups: [appIds.subscriptions.SAVES_PERSONAL_STORAGE, demoId] } as const);
+        expect(saves.value('selectedView')).toBe('personal-storage');
+        expect(lockers.value('groups')?.map(group => [group.habitat?.id, group.lockers.length])).toEqual([[417717, 12], [611473, 12]]);
+        const search = mountView(scenario, 'Find item', { matches: [appIds.subscriptions.SAVES_PERSONAL_STORAGE_SEARCH, demoId, 'DaRd Am'] } as const);
+        expect(search.value('matches').map(group => [group.habitat?.id, group.lockers.map(locker => [
+            locker.id, locker.items.map(item => [item.name, item.quantity]),
+        ])])).toEqual([
+            [417717, [[820748, [['Standard Ammo', 2372]]]]],
+            [611473, [[611527, [['Standard Ammo', 5400]]], [611529, [['Standard Ammo', 2034]]], [611536, [['Standard Ammo', 859]]]]],
+        ]);
+        search.unmount();
+        lockers.unmount();
         await dispatch(scenario, [appIds.events.SAVES_REMOVE_WORKSPACE, demoId]);
         expect(saves.value('active')).toBeNull();
         const importCandidate = async (id: string) => {
