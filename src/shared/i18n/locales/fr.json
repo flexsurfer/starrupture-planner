@@ -752,6 +752,7 @@
   "Search resources": "Rechercher des ressources",
   "Choose one save file at a time.": "Choisissez un seul fichier de sauvegarde à la fois.",
   "Last updated: {date}": "Dernière mise à jour : {date}",
+  "Save mappings have changed. Select Update and choose your .sav file again.": "Les correspondances des sauvegardes ont changé. Sélectionnez « Mettre à jour », puis choisissez à nouveau votre fichier .sav.",
   "Corporation": "Corporation",
   "Level": "Niveau",
   "Save import": "Import de sauvegarde",

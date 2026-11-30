@@ -108,7 +108,7 @@
     "/Game/Chimera/Weapons/AmmoTypes/I_ShotgunAmmoItem.I_ShotgunAmmoItem_C'/Game/Chimera/Weapons/AmmoTypes/I_ShotgunAmmoItem.Default__I_ShotgunAmmoItem_C'": "shotgun_ammo",
     "/Game/Chimera/Weapons/AmmoTypes/I_StandardAmmoItem.I_StandardAmmoItem_C'/Game/Chimera/Weapons/AmmoTypes/I_StandardAmmoItem.Default__I_StandardAmmoItem_C'": "standard_ammo"
   },
-  "mappingRevision": "sha256:ee7935681cd376ade342c81046b2d802e1d98f8d61194da8122e2b3e524c73c9",
+  "mappingRevision": "sha256:2588f8f40cdb3fe7cf7495ea732a549b2f53f781da2781d2cd16cbdfc4707709",
   "catalogRevision": "sha256:533f5c4bedb33b0d4f7b3da59de222bc63d8a73d0d88d02cc398efbafed789a4",
   "stackSizes": {
     "accumulator": 100,
@@ -216,5 +216,5 @@
     "wolfram_plate": 100,
     "wolfram_wire": 100
   },
-  "stackSizesRevision": "sha256:d6655aca0c5c0394b08d45a7b5552fb6bd9128c32f08d9efa9a569b623a934ac"
+  "stackSizesRevision": "sha256:beeaf2b86c67bd74ed46d491ad79d3094acee2e57d8168a8cf6ac1be6af75e6a"
 }

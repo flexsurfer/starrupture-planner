@@ -752,6 +752,7 @@
   "Search resources": "Search resources",
   "Choose one save file at a time.": "Choose one save file at a time.",
   "Last updated: {date}": "Last updated: {date}",
+  "Save mappings have changed. Select Update and choose your .sav file again.": "Save mappings have changed. Select Update and choose your .sav file again.",
   "Corporation": "Corporation",
   "Level": "Level",
   "Save import": "Save import",

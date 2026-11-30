@@ -3,6 +3,7 @@ import { appIds } from '@/app/uklad/catalog';
 import { useRuntime, useSubscription } from '@/app/uklad/bindings';
 import { hasSaveMappings, LATEST_DATA_VERSION } from '@/features/app-shell/data-version';
 import { message, useTranslation, type MessageKey } from '@/shared/i18n';
+import { WarningTooltip } from '@/shared/ui/WarningTooltip';
 import { coreKey } from '../snapshot';
 import { saveViews, type SaveView, type SaveWorkspace } from '../types';
 import { SaveCoreCard } from './SaveCoreCards';
@@ -18,8 +19,8 @@ const viewLabels: Record<SaveView, MessageKey> = {
     map: 'Map', overview: 'Overview', 'power-networks': 'Power networks', storage: 'Storage', 'factory-plans': 'Factory plans',
 };
 
-function SaveOverview({ workspace, disabled, supportsSaveImport }: {
-    workspace: SaveWorkspace; disabled: boolean; supportsSaveImport: boolean;
+function SaveOverview({ workspace, disabled, supportsSaveImport, mappingsOutdated }: {
+    workspace: SaveWorkspace; disabled: boolean; supportsSaveImport: boolean; mappingsOutdated: boolean;
 }) {
     const { t } = useTranslation();
     const runtime = useRuntime();
@@ -58,7 +59,10 @@ function SaveOverview({ workspace, disabled, supportsSaveImport }: {
                         document.getElementById(`save-view-${next}`)?.focus();
                     }}>{t(viewLabels[tab])}</button>)}
             </div>
-            <p className="px-1.5 text-xs text-base-content/65 sm:ml-auto sm:p-0">{workspace.isDemo ? t('Demo factory') : t('Last updated: {date}', { date: updated })}</p>
+            <div className="flex items-center gap-1.5 px-1.5 text-xs text-base-content/65 sm:ml-auto sm:p-0">
+                {workspace.isDemo ? t('Demo factory') : t('Last updated: {date}', { date: updated })}
+                {mappingsOutdated && <WarningTooltip message={t('Save mappings have changed. Select Update and choose your .sav file again.')} />}
+            </div>
             <div className="ml-auto flex shrink-0 items-center gap-1 sm:ml-0">
                 {supportsSaveImport && <button type="button" className="btn btn-ghost btn-xs h-7 min-h-7 text-(--save-action-ink)" disabled={disabled}
                     onClick={() => runtime.dispatch([appIds.events.SAVES_IMPORT_OPEN, workspace.id])}>{t(workspace.isDemo ? 'Import your save' : 'Update')}</button>}
@@ -103,7 +107,9 @@ export function MySavesPage() {
         {!supportsSaveImport && <p role="status" className="shrink-0 border-b border-info/30 bg-info/10 px-4 py-2 text-center text-sm">
             {t('To import a save, select the latest game data version ({version}) from the dropdown at the top of the app.', { version: LATEST_DATA_VERSION.label })}
         </p>}
-        {workspace ? <SaveOverview key={workspace.id} workspace={workspace} disabled={disabled} supportsSaveImport={supportsSaveImport} /> :
+        {workspace ? <SaveOverview key={workspace.id} workspace={workspace} disabled={disabled} supportsSaveImport={supportsSaveImport}
+            mappingsOutdated={!workspace.isDemo && !loading && !!catalog && workspace.snapshot.gameData.version === dataVersion
+                && workspace.snapshot.gameData.revision !== catalog.revision} /> :
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-4 sm:p-8">
                 <section className="my-auto w-full max-w-xl">
                     <h1 className="text-center text-xl font-semibold">{t('StarRupture Interactive Map')}</h1>

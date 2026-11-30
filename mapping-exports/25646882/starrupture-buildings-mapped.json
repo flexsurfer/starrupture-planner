@@ -137,9 +137,9 @@
       "kind": "buildings",
       "source": "/Game/Chimera/Buildings/Cooler/Active/BD_CoolerActive.BD_CoolerActive",
       "assetName": "BD_CoolerActive",
-      "gameName": "Base Core Amplifier v.1",
-      "appName": "Base Core Amplifier v.1",
-      "appId": "base_core_amplifier_v1",
+      "gameName": "Base Core Amplifier v.2",
+      "appName": "Base Core Amplifier v.2",
+      "appId": "base_core_amplifier_v2",
       "status": "confirmed",
       "renamed": false,
       "image": {
@@ -152,10 +152,12 @@
         "sha256": "33a2a37d04eb324e53b75f3ca69d4de22e42b1036a4e96b8409a18d3d10dc548",
         "bytes": 199967
       },
-      "description": "Increases Base Core capacity by 50. Works for every Base Core in which range is located.",
+      "description": "Increases Base Core capacity by 250. Works for every Base Core when placed within its range.",
       "evidence": {
-        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
-        "appBuildingFingerprint": "f090b26f1314358437ce845b2164bbe6c08fee90d10ac82f51e2e3609ba901d0"
+        "reason": "The Steam build 26750759 export identifies CoolerActive as the BR_CoolerActive upgrade reward. Its temperature trait adds 250 cooling capacity, matching v.2 in the catalog.",
+        "appBuildingFingerprint": "7abe9112a2c8b514874b38c6d443e511aff9f86e623afbdcb1352e2946432e1d",
+        "sourceGameName": "Base Core Amplifier v.1",
+        "sourceGameDescription": "Increases Base Core capacity by 50. Works for every Base Core in which range is located."
       },
       "matchMethod": "explicit_decision",
       "group": "Defensive",
@@ -167,9 +169,9 @@
       "kind": "buildings",
       "source": "/Game/Chimera/Buildings/Cooler/Passive/BD_CoolerPassive.BD_CoolerPassive",
       "assetName": "BD_CoolerPassive",
-      "gameName": "Base Core Amplifier v.2",
-      "appName": "Base Core Amplifier v.2",
-      "appId": "base_core_amplifier_v2",
+      "gameName": "Base Core Amplifier v.1",
+      "appName": "Base Core Amplifier v.1",
+      "appId": "base_core_amplifier_v1",
       "status": "confirmed",
       "renamed": false,
       "image": {
@@ -184,8 +186,9 @@
       },
       "description": "Increases Base Core capacity by 20. Works for every Base Core in which range is located. ",
       "evidence": {
-        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
-        "appBuildingFingerprint": "7abe9112a2c8b514874b38c6d443e511aff9f86e623afbdcb1352e2946432e1d"
+        "reason": "The Steam build 26750759 export identifies CoolerPassive as the Moon Energy Corporation level 7 unlock. Its temperature trait adds 20 cooling capacity, matching v.1 in the catalog.",
+        "appBuildingFingerprint": "f090b26f1314358437ce845b2164bbe6c08fee90d10ac82f51e2e3609ba901d0",
+        "sourceGameName": "Base Core Amplifier v.2"
       },
       "matchMethod": "explicit_decision",
       "group": "Defensive",

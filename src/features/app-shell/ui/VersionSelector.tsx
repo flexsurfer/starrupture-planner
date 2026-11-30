@@ -4,7 +4,7 @@
  * A dropdown selector for switching between available data versions.
  */
 
-import { useId } from 'react';
+import { WarningTooltip } from '@/shared/ui/WarningTooltip';
 import { appIds } from '@/app/uklad/catalog';
 import { useRuntime, useSubscription } from '@/app/uklad/bindings';
 import { DEFAULT_DATA_VERSION, type DataVersion } from '@/features/app-shell/data-version';
@@ -17,7 +17,6 @@ interface VersionSelectorProps {
 
 const VersionSelector: React.FC<VersionSelectorProps> = ({ className = "" }) => {
   const { t } = useTranslation();
-  const versionWarningId = useId();
   const appVersion = getAppVersion();
   const runtime = useRuntime();
   const currentVersion = useSubscription([appIds.subscriptions.APP_DATA_VERSION]);
@@ -50,22 +49,7 @@ const VersionSelector: React.FC<VersionSelectorProps> = ({ className = "" }) => 
             </option>
           ))}
         </select>
-        {versionWarning && <span className="group relative inline-flex shrink-0">
-          <button type="button" aria-labelledby={versionWarningId}
-            className="inline-flex cursor-help rounded text-warning focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warning">
-            <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
-              strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3 22 21H2L12 3Z" />
-              <path d="M12 9v4m0 4h.01" />
-            </svg>
-          </button>
-          <span id={versionWarningId} role="tooltip"
-            className="invisible absolute left-1/2 top-full z-30 w-52 -translate-x-1/2 pt-2 group-hover:visible group-focus-within:visible sm:w-64">
-            <span className="block rounded-md border border-base-content/15 bg-base-300 px-3 py-2 text-left text-xs font-normal leading-relaxed text-base-content shadow-lg">
-              {versionWarning}
-            </span>
-          </span>
-        </span>}
+        {versionWarning && <WarningTooltip message={versionWarning} />}
       </div>
       <span className="max-w-44 break-all text-center font-mono text-[9px] leading-tight text-base-content/60"
         aria-label={t('App version: {version}', { version: appVersion })}

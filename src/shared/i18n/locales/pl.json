@@ -752,6 +752,7 @@
   "Search resources": "Szukaj zasobów",
   "Choose one save file at a time.": "Wybierz jeden plik zapisu naraz.",
   "Last updated: {date}": "Ostatnia aktualizacja: {date}",
+  "Save mappings have changed. Select Update and choose your .sav file again.": "Mapowania zapisów gry uległy zmianie. Wybierz „Aktualizuj”, a następnie ponownie wybierz plik .sav.",
   "Corporation": "Korporacja",
   "Level": "Poziom",
   "Save import": "Import zapisu",

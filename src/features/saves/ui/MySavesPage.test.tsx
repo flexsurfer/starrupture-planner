@@ -66,6 +66,26 @@ function selectDataVersion(version: DataVersion) {
     fireEvent.change(screen.getByRole('combobox', { name: 'Game data version' }), { target: { value: version } });
 }
 
+it('warns about changed mappings until the user updates the save', async () => {
+    const { runtime } = await setup();
+    await importSave('Workshop');
+    const warning = 'Save mappings have changed. Select Update and choose your .sav file again.';
+    expect(screen.queryByRole('button', { name: warning })).toBeNull();
+
+    const harness = createUkladTestHarness(runtime);
+    const state = harness.getState();
+    const workspace = structuredClone(state.savesWorkspaces[state.savesActiveWorkspaceId!]);
+    workspace.snapshot.gameData.revision = `sha256:${'a'.repeat(64)}`;
+    await interact(() => harness.restoreState({ ...state, savesWorkspaces: { ...state.savesWorkspaces, [workspace.id]: workspace } }));
+    expect(screen.getByRole('button', { name: warning })).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Update' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Update save' });
+    fireEvent.change(within(dialog).getByLabelText('Choose save file'), { target: { files: [saveFile('Workshop')] } });
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: warning })).toBeNull();
+});
+
 it('replaces the save picker with version guidance until the latest data is selected', async () => {
     await setup();
     selectDataVersion('update1');
