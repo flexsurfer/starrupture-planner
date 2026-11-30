@@ -154,9 +154,10 @@ When adding a game-data version, add its directory and update the version type
 and registry in [`data-version.ts`](src/features/app-shell/data-version.ts).
 Verify that its catalogs load in both browser and headless runs. Enable save
 mappings only when the corresponding version-specific mapping files are present
-and verified. Catalog changes can also require refreshed save-mapping revisions;
-see the existing [mapping generator](scripts/generate-save-mappings.mjs), which
-requires reviewed game-export inputs that are not bundled with the repository.
+and verified. Catalog changes can also require refreshed save-mapping revisions.
+Run `node scripts/generate-save-mappings.mjs` from the repository root to regenerate
+them from the [reviewed Steam build 25646882 exports](mapping-exports/25646882/).
+For another build, pass its export directory to the generator.
 
 ## Testing and validation
 

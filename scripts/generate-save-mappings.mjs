@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 
 // Run with `node scripts/generate-save-mappings.mjs [export-directory]`.
 // Only reviewed identities and recipe associations are published. Images and
-// evidence stay in the internal exports. Saves use DA_ configs, not BD_ definitions.
-const sourceDirectory = resolve(process.argv[2] ?? 'internal');
+// evidence stay in the source exports. Saves use DA_ configs, not BD_ definitions.
+const sourceDirectory = resolve(process.argv[2] ?? 'mapping-exports/25646882');
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const [buildings, items] = await Promise.all(['buildings', 'items'].map(category =>
     readJson(resolve(sourceDirectory, `starrupture-${category}-mapped.json`))));

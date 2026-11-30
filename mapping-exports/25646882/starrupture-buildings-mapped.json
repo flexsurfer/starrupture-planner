@@ -1,0 +1,2199 @@
+{
+  "schemaVersion": 1,
+  "steamBuildId": "25646882",
+  "appDataVersion": "update2_QoL",
+  "category": "buildings",
+  "filter": "mapped",
+  "query": "",
+  "rows": [
+    {
+      "key": "/Game/Chimera/Buildings/Assembler/BD_Assembler.BD_Assembler",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Assembler/BD_Assembler.BD_Assembler",
+      "assetName": "BD_Assembler",
+      "gameName": "Assembler",
+      "appName": "Assembler",
+      "appId": "assembler",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Assembler_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Assembler_Icon.T_Assembler_Icon",
+        "file": "images/T_Assembler_Icon-d8046f469d10.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "5c171b1ad1a0e15b606ce8c956b2af4e27a10768f6abb5790f362ba9ae011154",
+        "bytes": 162665
+      },
+      "description": "Intermediate production building. Utilises nanoscale printing to make Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "2cfc9f3126fabc0c86dc1405736462f8fa2af0db5bfeb6839bd33eb2333d1dba"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Assembler",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Accumulator.CR_Accumulator",
+          "name": "Accumulator",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Condenser.CR_Condenser",
+          "name": "Condenser",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Electromagnet.CR_Electromagnet",
+          "name": "Electromagnet",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Generator.CR_Generator",
+          "name": "Generator",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Grenade.CR_Grenade",
+          "name": "Explosive Charge",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_LaserEmitter.CR_LaserEmitter",
+          "name": "Laser Emitter",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_OnboardInstruments.CR_OnboardInstruments",
+          "name": "Onboard Instruments",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_PlasticDust.CR_PlasticDust",
+          "name": "Plastic Dust",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_PressureTank.CR_PressureTank",
+          "name": "Pressure Tank",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_PseudorubberInsulator.CR_PseudorubberInsulator",
+          "name": "Pseudorubber Insulator",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Resonator.CR_Resonator",
+          "name": "Resonator",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Scanner.CR_Scanner",
+          "name": "Scanner",
+          "group": "Assembler"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Uberfilament.CR_Uberfilament",
+          "name": "Uberfilament",
+          "group": "Assembler"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/BaseCore/BD_BaseCore.BD_BaseCore",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/BaseCore/BD_BaseCore.BD_BaseCore",
+      "assetName": "BD_BaseCore",
+      "gameName": "Base Core",
+      "appName": "Base Core",
+      "appId": "base_core",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_BaseCore_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_BaseCore_Icon.T_BaseCore_Icon",
+        "file": "images/T_BaseCore_Icon-86879f0e11a3.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "66b1fa45dd465ebc517721f713795a17680ca6e3ad3eb0d74b781afe97df80c4",
+        "bytes": 139987
+      },
+      "description": "Allows building other constructions. Protects your base from Fire Wave. Has limited capacity that can be upgraded. Exceeding capacity will disable Fire Wave protection leaving your base inoperable for longer.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "9bc108c9f824311b083e19f51dc2cbb7e9d6341e68f1bcf2c375e12c39d8f8f7"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Defensive",
+      "gameBuildingId": "ECrBuildingID::BaseCore",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Cooler/Active/BD_CoolerActive.BD_CoolerActive",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Cooler/Active/BD_CoolerActive.BD_CoolerActive",
+      "assetName": "BD_CoolerActive",
+      "gameName": "Base Core Amplifier v.1",
+      "appName": "Base Core Amplifier v.1",
+      "appId": "base_core_amplifier_v1",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_CoolerActive_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_CoolerActive_Icon.T_CoolerActive_Icon",
+        "file": "images/T_CoolerActive_Icon-26da59b70329.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "33a2a37d04eb324e53b75f3ca69d4de22e42b1036a4e96b8409a18d3d10dc548",
+        "bytes": 199967
+      },
+      "description": "Increases Base Core capacity by 50. Works for every Base Core in which range is located.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "f090b26f1314358437ce845b2164bbe6c08fee90d10ac82f51e2e3609ba901d0"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Defensive",
+      "gameBuildingId": "ECrBuildingID::CoolerActive",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Cooler/Passive/BD_CoolerPassive.BD_CoolerPassive",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Cooler/Passive/BD_CoolerPassive.BD_CoolerPassive",
+      "assetName": "BD_CoolerPassive",
+      "gameName": "Base Core Amplifier v.2",
+      "appName": "Base Core Amplifier v.2",
+      "appId": "base_core_amplifier_v2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_CoolerPassive_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_CoolerPassive_Icon.T_CoolerPassive_Icon",
+        "file": "images/T_CoolerPassive_Icon-65d7e599fa27.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "2f33434ea6746a0e42b8d9f2c86a19eef2ddfbe2eb98d3d0bf66496f47df0b9f",
+        "bytes": 152785
+      },
+      "description": "Increases Base Core capacity by 20. Works for every Base Core in which range is located. ",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "7abe9112a2c8b514874b38c6d443e511aff9f86e623afbdcb1352e2946432e1d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Defensive",
+      "gameBuildingId": "ECrBuildingID::CoolerPassive",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/PackageStation/PackageSender/BD_PackageSender.BD_PackageSender",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/PackageStation/PackageSender/BD_PackageSender.BD_PackageSender",
+      "assetName": "BD_PackageSender",
+      "gameName": "Cargo Dispatcher",
+      "appName": "Cargo Dispatcher",
+      "appId": "package_dispatcher",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_PackageSender_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_PackageSender_Icon.T_PackageSender_Icon",
+        "file": "images/T_PackageSender_Icon-f15230ed7236.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "110935bad4c60899aa0ed169dbd8fd85b67d1e97e292deacf8466df582770605",
+        "bytes": 51572
+      },
+      "description": "Allows long distance transportation of selected items. Requires Cargo Receiver to operate.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "5546545f44abc31427046408285acdee0294f786ddba1def720818389686f33f"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::PackageSender",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/PackageStation/PackageReceiver/BD_PackageReceiver.BD_PackageReceiver",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/PackageStation/PackageReceiver/BD_PackageReceiver.BD_PackageReceiver",
+      "assetName": "BD_PackageReceiver",
+      "gameName": "Cargo Receiver",
+      "appName": "Cargo Receiver",
+      "appId": "package_receiver",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_PackageReceiver_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_PackageReceiver_Icon.T_PackageReceiver_Icon",
+        "file": "images/T_PackageReceiver_Icon-7db716fd4a6d.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "104df0320111cbed121a381c56dfbd948aedb29640fd7b7d77e775162d745c30",
+        "bytes": 114394
+      },
+      "description": "Allows long distance transportation of selected items. Requires Cargo Dispatcher to operate.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "b553204d347a9e28b0608ff864cdc3d6a4d889f996aff08c51e8eee43d6a5f6a"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::PackageReceiver",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/CombustionPowerGenerator/BD_CombustionPowerGenerator.BD_CombustionPowerGenerator",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/CombustionPowerGenerator/BD_CombustionPowerGenerator.BD_CombustionPowerGenerator",
+      "assetName": "BD_CombustionPowerGenerator",
+      "gameName": "Chemical generator",
+      "appName": "Chemical Generator",
+      "appId": "combustionpowergenerator",
+      "status": "confirmed",
+      "renamed": true,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_CombustionPowerGenerator.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_CombustionPowerGenerator.T_CombustionPowerGenerator",
+        "file": "images/T_CombustionPowerGenerator-e17e6061b97a.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "707515680cce39e3c1f5141d678dd9d3ff972adce30bc3e65fc93fd4b3149c2f",
+        "bytes": 82064
+      },
+      "description": "Advanced power generator. Burn chemicals from the atmosphere creating electricity.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "3204e03a5d61de942a455f7737600b9980f57b4aff587551df549e5c31e5fd2d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Energy",
+      "gameBuildingId": "ECrBuildingID::CombustionPowerGenerator",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Synthetizer/BD_Synthetizer.BD_Synthetizer",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Synthetizer/BD_Synthetizer.BD_Synthetizer",
+      "assetName": "BD_Synthetizer",
+      "gameName": "Compounder",
+      "appName": "Compounder",
+      "appId": "compounder",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Synthetizer_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Synthetizer_Icon.T_Synthetizer_Icon",
+        "file": "images/T_Synthetizer_Icon-ee28b3663f34.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "cb52cfdedf88385b28bee24bb438d4896f8e5234ab9b369f737cb79c419d6b18",
+        "bytes": 160916
+      },
+      "description": "Intermediate production building. Utilises chemical reactions to make Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "617442d74714aeb3e3edae5683df97e84bf5bfa3478be6827fbde1f78f9b8950"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Synthetizer",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Aerogel.CR_Aerogel",
+          "name": "Aerogel",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_BasicFuel.CR_BasicFuel",
+          "name": "Basic Fuel",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Epoxy.CR_Epoxy",
+          "name": "Epoxy",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_GoethitePowder.CR_GoethitePowder",
+          "name": "Goethite Powder",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IonInjector.CR_IonInjector",
+          "name": "Ion Injector",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Lens.CR_Lens",
+          "name": "Lens",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_LiquidHelium.CR_LiquidHelium",
+          "name": "Liquid Helium",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Nanofibre.CR_Nanofibre",
+          "name": "Nanofibre",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_OrganicCompound.CR_OrganicCompound",
+          "name": "Organic Compound",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SubstanceFHS-135-493.CR_SubstanceFHS-135-493",
+          "name": "Substance #FHS-135-493",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Superconductor.CR_Superconductor",
+          "name": "Superconductor",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SyntheticProtein.CR_SyntheticProtein",
+          "name": "Synthetic Protein",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SyntheticResin.CR_SyntheticResin",
+          "name": "Synthetic Resin",
+          "group": "Compounder"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_UberOil.CR_UberOil",
+          "name": "Plastic",
+          "group": "Compounder"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/SynthesizerTier2/BD_SynthetizerTier2.BD_SynthetizerTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/SynthesizerTier2/BD_SynthetizerTier2.BD_SynthetizerTier2",
+      "assetName": "BD_SynthetizerTier2",
+      "gameName": "Compounder v.2",
+      "appName": "Compounder v.2",
+      "appId": "synthetizertier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_SynthetizerTier2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_SynthetizerTier2_Icon.T_SynthetizerTier2_Icon",
+        "file": "images/T_SynthetizerTier2_Icon-ceb48544b4bd.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "9b3bf5d9d30d7f278f4dfe43ebfa70a7e7f3964c3d2b0c83ab41b63779c23a0b",
+        "bytes": 182584
+      },
+      "description": "Improved intermediate production building. Utilizes chemical reactions to make Products. Offers optimized recipes designed for higher production output.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "5a75578a80d913fc8b1fc44096df11b51dc0761db4528f6e5f7e12b5e4af9f2a"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::SynthetizerTier2",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Epoxy_v2.CR_Epoxy_v2",
+          "name": "Epoxy",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Lens_v2.CR_Lens_v2",
+          "name": "Lens",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_LiquidHelium_v2.CR_LiquidHelium_v2",
+          "name": "Liquid Helium",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Nanofibre_v2.CR_Nanofibre_v2",
+          "name": "Nanofibre",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_PressurizedHelium_v2.CR_PressurizedHelium_v2",
+          "name": "Pressurized Helium",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SulphuricAcid_v2.CR_SulphuricAcid_v2",
+          "name": "Sulphuric Acid",
+          "group": "Compounder v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SyntheticResin_v2.CR_SyntheticResin_v2",
+          "name": "Synthetic Resin",
+          "group": "Compounder v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Factory/BD_Factory.BD_Factory",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Factory/BD_Factory.BD_Factory",
+      "assetName": "BD_Factory",
+      "gameName": "Constructorizer",
+      "appName": "Constructorizer",
+      "appId": "factory",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Factory_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Factory_Icon.T_Factory_Icon",
+        "file": "images/T_Factory_Icon-27239cf45c9d.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "b9c44d92d9efb2020d81d1dea44f782ae9a8e6346e11e7d2056e686dd8775f61",
+        "bytes": 190849
+      },
+      "description": "Crafts items from materials.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "b56b70cd298545cea5e91ee5f35a97a4977004f2b8f42bdf0ddeb257089eabac"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Factory",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Airlock.CR_Airlock",
+          "name": "Airlock",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Anti-RadiationCovers.CR_Anti-RadiationCovers",
+          "name": "Anti-Radiation Covers",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_CarbonSonar.CR_CarbonSonar",
+          "name": "Carbon Sonar",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IonThrusters.CR_IonThrusters",
+          "name": "Ion Thrusters",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Nanosyringe.CR_Nanosyringe",
+          "name": "Nanosyringe",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_QuantumTranqualizer.CR_QuantumTranqualizer",
+          "name": "Quantum Tranqualizer",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_RNAStabilizer.CR_RNAStabilizer",
+          "name": "RNA Stabilizer",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_RTSC.CR_RTSC",
+          "name": "RTSC",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_RocketFuel.CR_RocketFuel",
+          "name": "Rocket Fuel",
+          "group": "Constructorizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Scafolding.CR_Scafolding",
+          "name": "Scafolding",
+          "group": "Constructorizer"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/FactoryTier2/BD_FactoryTier2.BD_FactoryTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/FactoryTier2/BD_FactoryTier2.BD_FactoryTier2",
+      "assetName": "BD_FactoryTier2",
+      "gameName": "Constructorizer v.2",
+      "appName": "Constructorizer v.2",
+      "appId": "factorytier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_FactoryTier2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_FactoryTier2_Icon.T_FactoryTier2_Icon",
+        "file": "images/T_FactoryTier2_Icon-e2734e4e3e16.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "8d12e9bc8c2e5c3f44f09e1e4c8ed8b51e481866d51c6f98d7cf5f3fb00009c8",
+        "bytes": 208481
+      },
+      "description": "Improved advanced production building. Utilizes nanoscale printing to make Products. Offers optimized recipes designed for higher production output.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "0b2fbdd1d8a338f76981c0bc86a3055d67b22d196400cbbfb949b3c63043659f"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::FactoryTier2",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Condenser_v2.CR_Condenser_v2",
+          "name": "Condenser",
+          "group": "Constructorizer v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IonInjector_v2.CR_IonInjector_v2",
+          "name": "Ion Injector",
+          "group": "Constructorizer v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_LaserEmitter_v2.CR_LaserEmitter_v2",
+          "name": "Laser Emitter",
+          "group": "Constructorizer v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Scanner_v2.CR_Scanner_v2",
+          "name": "Scanner",
+          "group": "Constructorizer v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Superconductor_v2.CR_Superconductor_v2",
+          "name": "Superconductor",
+          "group": "Constructorizer v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Turret_Tier2/BD_TurretTier2.BD_TurretTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Turret_Tier2/BD_TurretTier2.BD_TurretTier2",
+      "assetName": "BD_TurretTier2",
+      "gameName": "Defense Tower",
+      "appName": "Defense Tower",
+      "appId": "turret_v2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_TurretTier2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_TurretTier2_Icon.T_TurretTier2_Icon",
+        "file": "images/T_TurretTier2_Icon-db9add011ebb.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "6c2dc71f17eba23901f7d0482a4686792a7ad85660c5a19b08e0fdb1ec43a161",
+        "bytes": 98859
+      },
+      "description": "Defensive structure. Automatically aims and shoots at enemies. Requires Standard Ammo to work. Can be resupplied by Drone Rails.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "c7a9b7db201ce2b03bd4d9f2ebb67b8b36d36b2ebae1371fb4bea0452d6b4d51"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Defensive",
+      "gameBuildingId": "ECrBuildingID::TurretTier2",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Turret_Tier1/BD_TurretTier1.BD_TurretTier1",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Turret_Tier1/BD_TurretTier1.BD_TurretTier1",
+      "assetName": "BD_TurretTier1",
+      "gameName": "Defense Turret",
+      "appName": "Defense Turret",
+      "appId": "turret_v1",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_TurretTier1_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_TurretTier1_Icon.T_TurretTier1_Icon",
+        "file": "images/T_TurretTier1_Icon-1fd6f01c925d.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "fc52024b49cabae771f803681894884beed575ed4b472a8a1c542cd024124d6d",
+        "bytes": 111443
+      },
+      "description": "Defensive structure. Automatically aims and shoots at enemies. Requires Standard Ammo to work. Has to be supplied manually.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "e88b48453f4dca53dadce8fa786a04dfd0fa0deba2435cb86ac319d060811c78"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Defensive",
+      "gameBuildingId": "ECrBuildingID::TurretTier1",
+      "recipes": []
+    },
+    {
+      "key": "review:drone_merger_3_to_1",
+      "kind": "buildings",
+      "source": null,
+      "assetName": "Mapping requires review",
+      "gameName": "Rail Node 2x2",
+      "appName": "Drone Merger 3-to-1",
+      "appId": "drone_merger_3_to_1",
+      "status": "review",
+      "renamed": false,
+      "group": "Transport",
+      "image": {
+        "reference": "/Game/Chimera/Buildings/DroneConnections/DroneJunction/Icons/T_DroneMerger3To1_Icon.0",
+        "source": "/Game/Chimera/Buildings/DroneConnections/DroneJunction/Icons/T_DroneMerger3To1_Icon.T_DroneMerger3To1_Icon",
+        "file": "images/T_DroneMerger3To1_Icon-c1648f2c9a7d.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "802c331ca582d74ca334c29e33675aacb42ae1d57d3f202e089cf5a1092831e8",
+        "bytes": 63098
+      },
+      "description": null,
+      "note": "Legacy app name has no current display-name match. The internal 3-to-1 asset now displays Rail Node 2x2; its layout representation needs confirmation.",
+      "candidates": [
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneJunction/2x2/BD_DroneMerger3To1_2x2.BD_DroneMerger3To1_2x2",
+          "gameName": "Rail Node 2x2",
+          "gameBuildingId": "ECrBuildingID::DroneMerger3To1_2x2",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneJunction/Icons/T_DroneMerger3To1_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneJunction/Icons/T_DroneMerger3To1_Icon.T_DroneMerger3To1_Icon",
+            "file": "images/T_DroneMerger3To1_Icon-c1648f2c9a7d.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_B8G8R8A8",
+            "sha256": "802c331ca582d74ca334c29e33675aacb42ae1d57d3f202e089cf5a1092831e8",
+            "bytes": 63098
+          },
+          "description": "Connection for Drone Rails. Allows spliting and expanding their paths."
+        }
+      ]
+    },
+    {
+      "key": "review:drone_rail",
+      "kind": "buildings",
+      "source": null,
+      "assetName": "Mapping requires review",
+      "gameName": "Rail v.1 – v.5",
+      "appName": "Drone Rail",
+      "appId": "drone_rail",
+      "status": "review",
+      "renamed": false,
+      "group": "Transport",
+      "image": {
+        "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT1_Icon.0",
+        "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT1_Icon.T_DroneRailT1_Icon",
+        "file": "images/T_DroneRailT1_Icon-b91a144d5706.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_FloatRGBA",
+        "sha256": "49de6cf847c21440cd78ae7b4e03c6ef4c442cb22d5a69249ba3fe862d00c244",
+        "bytes": 42077
+      },
+      "description": null,
+      "note": "The app has one generic Drone Rail ID while the current game has five Rail tiers. A tier must be selected explicitly; do not collapse them automatically.",
+      "candidates": [
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/BD_DroneRailT1.BD_DroneRailT1",
+          "gameName": "Rail v.1",
+          "gameBuildingId": "ECrBuildingID::DroneRailT1",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT1_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT1_Icon.T_DroneRailT1_Icon",
+            "file": "images/T_DroneRailT1_Icon-b91a144d5706.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_FloatRGBA",
+            "sha256": "49de6cf847c21440cd78ae7b4e03c6ef4c442cb22d5a69249ba3fe862d00c244",
+            "bytes": 42077
+          },
+          "description": "Core component of the rail system. Allows drones to transport items between buildings. Transfers 120 Items per minute. Conducts electricity."
+        },
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/BD_DroneRailT2.BD_DroneRailT2",
+          "gameName": "Rail v.2",
+          "gameBuildingId": "ECrBuildingID::DroneRailT2",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT2_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT2_Icon.T_DroneRailT2_Icon",
+            "file": "images/T_DroneRailT2_Icon-5f206c3c9d1f.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_FloatRGBA",
+            "sha256": "af385b2089ba5e2ae8faf93f7e7d9470adfa5cd1399920ec648f7587a05d0332",
+            "bytes": 41261
+          },
+          "description": "Core component of the rail system. Allows drones to transport items between buildings. Transfers 240 Items per minute. Conducts electricity."
+        },
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/BD_DroneRailT3.BD_DroneRailT3",
+          "gameName": "Rail v.3",
+          "gameBuildingId": "ECrBuildingID::DroneRailT3",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT3_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT3_Icon.T_DroneRailT3_Icon",
+            "file": "images/T_DroneRailT3_Icon-cf135348aa26.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_FloatRGBA",
+            "sha256": "6454f60b58958f7e95cb4f790a75ec3dd9a4cbd3ed519c52d81cbd4938fbca1b",
+            "bytes": 41756
+          },
+          "description": "Core component of the rail system. Allows drones to transport items between buildings. Transfers 480 Items per minute. Conducts electricity."
+        },
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/BD_DroneRailT4.BD_DroneRailT4",
+          "gameName": "Rail v.4",
+          "gameBuildingId": "ECrBuildingID::DroneRailT4",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT4_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT4_Icon.T_DroneRailT4_Icon",
+            "file": "images/T_DroneRailT4_Icon-d7bcbefbb43c.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_FloatRGBA",
+            "sha256": "2f0c3dc0b7eafb1f97b7c2a8b0e6d4098df8d4baffa8fa5f8d10cc9db9cf5003",
+            "bytes": 43580
+          },
+          "description": "Core component of the rail system. Allows drones to transport items between buildings. Transfers 750 items per minute. Conducts electricity."
+        },
+        {
+          "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/BD_DroneRailT5.BD_DroneRailT5",
+          "gameName": "Rail v.5",
+          "gameBuildingId": "ECrBuildingID::DroneRailT5",
+          "image": {
+            "reference": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT5_Icon.0",
+            "source": "/Game/Chimera/Buildings/DroneConnections/DroneRail/Icons/T_DroneRailT5_Icon.T_DroneRailT5_Icon",
+            "file": "images/T_DroneRailT5_Icon-3f76bde78bca.png",
+            "width": 512,
+            "height": 512,
+            "pixelFormat": "PF_FloatRGBA",
+            "sha256": "42511cb4ef64b350ea33eca0727e91c91b9d7b79daa525baaed2a7b2db823635",
+            "bytes": 41981
+          },
+          "description": "Core component of the rail system. Allows drones to transport items between buildings. Transfers 1500 Items per minute. Conducts electricity."
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/StorageDepot/BD_StorageDepot.BD_StorageDepot",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/StorageDepot/BD_StorageDepot.BD_StorageDepot",
+      "assetName": "BD_StorageDepot",
+      "gameName": "Expandable Storage",
+      "appName": "Expandable Storage",
+      "appId": "expandable_storage",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_StorageDepot_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_StorageDepot_Icon.T_StorageDepot_Icon",
+        "file": "images/T_StorageDepot_Icon-dcdde028f59f.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "28f9cff67cb8b0f57a1db3ea5413cf47df13362610b4b499006d257cc5511bc9",
+        "bytes": 134334
+      },
+      "description": "Redistributes items evenly to all connected buildings. Can store up to 1600 units of one selected item. Can be expanded using more Power.",
+      "evidence": {
+        "reason": "BD_StorageDepot displays Expandable Storage. It is distinct from the app storage_depot_v1 and storage_depot_v2, whose canonical game assets are ResourceRedistributor and Storage.",
+        "appBuildingFingerprint": "349065b57806bd05310bd9ca51a6bf6580a041a9c683fdda20356b4d6d9ed831"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::StorageDepot",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Crafter/BD_Crafter.BD_Crafter",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Crafter/BD_Crafter.BD_Crafter",
+      "assetName": "BD_Crafter",
+      "gameName": "Fabricator",
+      "appName": "Fabricator",
+      "appId": "fabricator",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Crafter_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Crafter_Icon.T_Crafter_Icon",
+        "file": "images/T_Crafter_Icon-57826b719c45.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "f83e0b6d04eb34e73b85ea95b10a2be788614bbc705b74f87506baecf15a80ac",
+        "bytes": 131869
+      },
+      "description": "Basic production building. Utilises nanoscale printing to make Products.",
+      "evidence": {
+        "reason": "BD_Crafter is Fabricator, BuildingID::Crafter. The tier-2 placement variant also displays Fabricator and must not be mapped here.",
+        "appBuildingFingerprint": "9640dfe4cf967a96b6de58f53e050c05059b6bda1248561ae871033c13bc652a"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Crafter",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_BasicBuildingMaterial.CR_BasicBuildingMaterial",
+          "name": "Basic Building Material",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_CalciteSheets.CR_CalciteSheets",
+          "name": "Calcite Sheets",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Gyroscope.CR_Gyroscope",
+          "name": "Stabilizer",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_PistolAmmoItem.CR_PistolAmmoItem",
+          "name": "Pistol Ammo",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Rotor.CR_Rotor",
+          "name": "Rotor",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Stator.CR_Stator",
+          "name": "Stator",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Syringe.CR_Syringe",
+          "name": "Applicator",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumBeam.CR_TitaniumBeam",
+          "name": "Titanium Beam",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumRod.CR_TitaniumRod",
+          "name": "Titanium Rod",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumSheet.CR_TitaniumSheet",
+          "name": "Titanium Sheet",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Tube.CR_Tube",
+          "name": "Tube",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframPlate.CR_WolframPlate",
+          "name": "Wolfram Plate",
+          "group": "Fabricator"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframWire.CR_WolframWire",
+          "name": "Wolfram Wire",
+          "group": "Fabricator"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/CrafterTier2/BD_CrafterTier2.BD_CrafterTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/CrafterTier2/BD_CrafterTier2.BD_CrafterTier2",
+      "assetName": "BD_CrafterTier2",
+      "gameName": "Fabricator v.2",
+      "appName": "Fabricator v.2",
+      "appId": "craftertier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_CrafterT2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_CrafterT2_Icon.T_CrafterT2_Icon",
+        "file": "images/T_CrafterT2_Icon-8bf14e3faad4.png",
+        "width": 1024,
+        "height": 1024,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "7abb730504bb7d8b7a33da035e418681c4302f619002717622eec447e728402a",
+        "bytes": 416564
+      },
+      "description": "Improved basic production building. Utilizes nanoscale printing to make Products. Offers optimized recipes designed for higher production output.",
+      "evidence": {
+        "reason": "BD_CrafterTier2 is Fabricator v.2, BuildingID::CrafterTier2. Use the canonical tier-2 definition, not the incorrectly named placement variant.",
+        "appBuildingFingerprint": "aca981701c887fab4614cdbab5ae502c4869fd8fdc2bcc91befc5c2f24d12a3d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::CrafterTier2",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Applicator_v2.CR_Applicator_v2",
+          "name": "Applicator",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_CalciteSheets_v2.CR_CalciteSheets_v2",
+          "name": "Calcite Sheets",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Rotor_v2.CR_Rotor_v2",
+          "name": "Rotor",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Stabilizer_v2.CR_Stabilizer_v2",
+          "name": "Stabilizer",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Stator_v2.CR_Stator_v2",
+          "name": "Stator",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumBeam_v2.CR_TitaniumBeam_v2",
+          "name": "Titanium Beam",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumRod_v2.CR_TitaniumRod_v2",
+          "name": "Titanium Rod",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumSheet_v2.CR_TitaniumSheet_v2",
+          "name": "Titanium Sheet",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Tube_v2.CR_Tube_v2",
+          "name": "Tube",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Tube_v3.CR_Tube_v3",
+          "name": "Tube",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframPlate_v2.CR_WolframPlate_v2",
+          "name": "Wolfram Plate",
+          "group": "Fabricator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframWire_v2.CR_WolframWire_v2",
+          "name": "Wolfram Wire",
+          "group": "Fabricator v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/MilitaryAssembler/BD_MilitaryAssembler.BD_MilitaryAssembler",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/MilitaryAssembler/BD_MilitaryAssembler.BD_MilitaryAssembler",
+      "assetName": "BD_MilitaryAssembler",
+      "gameName": "Facturer",
+      "appName": "Facturer",
+      "appId": "militaryassembler",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_MilitaryAssembler_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_MilitaryAssembler_Icon.T_MilitaryAssembler_Icon",
+        "file": "images/T_MilitaryAssembler_Icon-8afb36e6cca3.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "fab0c8f5e7b827e842e6a2ff0d737a0a88974f0c124be8d502a0de3d52fd5b2e",
+        "bytes": 177677
+      },
+      "description": "Advanced production building. Utilizes high speed machining to make Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "70eecad46ae5ee2532df22ea2ac312a00efdef49128a64d8701e1d94f8d0555a"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::MilitaryAssembler",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Biofilament.CR_Biofilament",
+          "name": "Biofilament",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Converter.CR_Converter",
+          "name": "Converter",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Cyclotrone.CR_Cyclotrone",
+          "name": "Cyclotrone",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Dome.CR_Dome",
+          "name": "Dome",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IonBomb.CR_IonBomb",
+          "name": "Ion Bomb",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_RTSCGenerator.CR_RTSCGenerator",
+          "name": "RTSC Generator",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_RocketEngine.CR_RocketEngine",
+          "name": "Rocket Engine",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SatelliteBody.CR_SatelliteBody",
+          "name": "Satellite Body",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SyntheticDNA.CR_SyntheticDNA",
+          "name": "Synthetic DNA",
+          "group": "Facturer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TrackingDevice.CR_TrackingDevice",
+          "name": "Tracking Device",
+          "group": "Facturer"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Furnace/BD_Furnace.BD_Furnace",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Furnace/BD_Furnace.BD_Furnace",
+      "assetName": "BD_Furnace",
+      "gameName": "Furnace",
+      "appName": "Furnace",
+      "appId": "furnace",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Furnace_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Furnace_Icon.T_Furnace_Icon",
+        "file": "images/T_Furnace_Icon-ee9c4a2a0d9c.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "0d05f4c680b1a576e2c2d0ec177d8be8e51462c9a90efe8f7463e5f9ff1737b3",
+        "bytes": 111029
+      },
+      "description": "Basic production building. Utilises heat to make Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "e64eef35e0c30adc6afdf545782c0c4798ce1937848af6d751d3cfdcaf215375"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Furnace",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_CalciumPowder.CR_CalciumPowder",
+          "name": "Calcium Powder",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Ceramics.CR_Ceramics",
+          "name": "Ceramics",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Coil.CR_Coil",
+          "name": "Inductor",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Electronics.CR_Electronics",
+          "name": "Electronics",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Explosive.CR_Explosive",
+          "name": "Chemicals",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Glass.CR_Glass",
+          "name": "Glass",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HardeningAgent.CR_HardeningAgent",
+          "name": "Hardening Agent",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HeatResistantSheet.CR_HeatResistantSheet",
+          "name": "Heat Resistant Sheet",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SilicaSand.CR_SilicaSand",
+          "name": "Synthetic Silicon",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Supermagnet.CR_Supermagnet",
+          "name": "Supermagnet",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumHousing.CR_TitaniumHousing",
+          "name": "Titanium Housing",
+          "group": "Furnace"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframPowder.CR_WolframPowder",
+          "name": "Wolfram Powder",
+          "group": "Furnace"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/FurnaceTier2/BD_FurnaceTier2.BD_FurnaceTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/FurnaceTier2/BD_FurnaceTier2.BD_FurnaceTier2",
+      "assetName": "BD_FurnaceTier2",
+      "gameName": "Furnace v.2",
+      "appName": "Furnace v.2",
+      "appId": "furnacetier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_FurnaceTier2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_FurnaceTier2_Icon.T_FurnaceTier2_Icon",
+        "file": "images/T_FurnaceTier2_Icon-8b324790c5d8.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "ac1bb843a9b8f2f103b6a54bb8563b309c050f7c73cce1382738c018381cc384",
+        "bytes": 138913
+      },
+      "description": "Improved basic production building. Utilizes heat to make Products. Offers optimized recipes designed for higher production output.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "9d14d2c8fc42141d6c8ea2e89ce309a0bf7ffad4938ee3a7f86d26593741ee77"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::FurnaceTier2",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_CalciumPowder_v2.CR_CalciumPowder_v2",
+          "name": "Calcium Powder",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Ceramics_v2.CR_Ceramics_v2",
+          "name": "Ceramics",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Electronics_v2.CR_Electronics_v2",
+          "name": "Electronics",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Explosive_v2.CR_Explosive_v2",
+          "name": "Chemicals",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Explosive_v3.CR_Explosive_v3",
+          "name": "Chemicals",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Glass_v2.CR_Glass_v2",
+          "name": "Glass",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Glass_v3.CR_Glass_v3",
+          "name": "Glass",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HardeningAgent_v2.CR_HardeningAgent_v2",
+          "name": "Hardening Agent",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HeatResistantSheet_v2.CR_HeatResistantSheet_v2",
+          "name": "Heat Resistant Sheet",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HeatResistantSheet_v3.CR_HeatResistantSheet_v3",
+          "name": "Heat Resistant Sheet",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Inductor_v2.CR_Inductor_v2",
+          "name": "Inductor",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Supermagnet_v2.CR_Supermagnet_v2",
+          "name": "Supermagnet",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SyntheticSilicon_v2.CR_SyntheticSilicon_v2",
+          "name": "Synthetic Silicon",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumHousing_v2.CR_TitaniumHousing_v2",
+          "name": "Titanium Housing",
+          "group": "Furnace v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframPowder_v2.CR_WolframPowder_v2",
+          "name": "Wolfram Powder",
+          "group": "Furnace v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Modular/Habitats/HabitatSmall/BD_HabitatSmall.BD_HabitatSmall",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Modular/Habitats/HabitatSmall/BD_HabitatSmall.BD_HabitatSmall",
+      "assetName": "BD_HabitatSmall",
+      "gameName": "Habitat",
+      "appName": "Habitat",
+      "appId": "habitat",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_HabitatSmall_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_HabitatSmall_Icon.T_HabitatSmall_Icon",
+        "file": "images/T_HabitatSmall_Icon-5ee7e347467e.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "d36f40a2a75e5deb9bb8326b490c1b8af02ce52f7677c953fc74a0a311988db4",
+        "bytes": 90595
+      },
+      "description": "Protects from external threats. Allows placement of interior structures. Needs Airlock to access.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "5ca12d243d7849c72e366b06fd7664eb00b25b4b6c987c4693aa33945a182e77"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Modules",
+      "gameBuildingId": "ECrBuildingID::HabitatSmall",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/GasExtractor/BD_GasExtractor.BD_GasExtractor",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/GasExtractor/BD_GasExtractor.BD_GasExtractor",
+      "assetName": "BD_GasExtractor",
+      "gameName": "Helium-3 Extractor",
+      "appName": "Helium-3 Extractor",
+      "appId": "helium_extractor",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_GasExtractor_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_GasExtractor_Icon.T_GasExtractor_Icon",
+        "file": "images/T_GasExtractor_Icon-692413cf9bed.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "efcf3361fbc5e8cf25417f19094d1516b62d75eea6f278bd1ad5d43e9291fca0",
+        "bytes": 140169
+      },
+      "description": "Used to extract Helium-3. Can be placed only on Helium-3 deposits.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "07ffab1331c441c077b924cc5c1f3425d92420dfbfd83d8a1fa8a053c96d690a"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::GasExtractor",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Helium.CR_Helium",
+          "name": "Helium-3",
+          "group": "Helium-3 Extractor"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Modular/Habitats/HabitatBig/BD_HabitatBig.BD_HabitatBig",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Modular/Habitats/HabitatBig/BD_HabitatBig.BD_HabitatBig",
+      "assetName": "BD_HabitatBig",
+      "gameName": "Large Habitat",
+      "appName": "Large Habitat",
+      "appId": "habitat_large",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_HabitatBig_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_HabitatBig_Icon.T_HabitatBig_Icon",
+        "file": "images/T_HabitatBig_Icon-a62d5a758350.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "0ec7966a3d9e9b860c777fe606c683c46e07b023797b4bc04f0c14776fe580ba",
+        "bytes": 65935
+      },
+      "description": "Protects from external threats. Allows placement of interior structures. Needs Airlock to access.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "d8e379a1ddeb9b2e3750d0f2746b451f91fbb820f29e252ce982e38fe39678b2"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Modules",
+      "gameBuildingId": "ECrBuildingID::HabitatBig",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/LaserDrill/BD_LaserDrill.BD_LaserDrill",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/LaserDrill/BD_LaserDrill.BD_LaserDrill",
+      "assetName": "BD_LaserDrill",
+      "gameName": "Laser Drill",
+      "appName": "Laser Drill",
+      "appId": "laserdrill",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_LaserDrill_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_LaserDrill_Icon.T_LaserDrill_Icon",
+        "file": "images/T_LaserDrill_Icon-028a6dd9bce3.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "7907695e69e1d4d0f82d2030676baa67028967aceedfcc4a45a8da3d30e92df9",
+        "bytes": 68358
+      },
+      "description": "Used to extract advanced ores. Can be placed only on Goethite deposits.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "e9ecb03131f4ea57a920d955fd4571954d135cad01a38a7d21b669534fd7a140"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::LaserDrill",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/LaserDrill/CR_GoethiteOre_LaserDrill.CR_GoethiteOre_LaserDrill",
+          "name": "Goethite Ore",
+          "group": "Laser Drill"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Hammer/BD_Hammer.BD_Hammer",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Hammer/BD_Hammer.BD_Hammer",
+      "assetName": "BD_Hammer",
+      "gameName": "Mega Press",
+      "appName": "Mega Press",
+      "appId": "mega_press",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Hammer_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Hammer_Icon.T_Hammer_Icon",
+        "file": "images/T_Hammer_Icon-822df5e2b120.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "b23fa6958e2248e8d8d0140955a790411e3240a8613f93b51b6c264eef72e362",
+        "bytes": 129323
+      },
+      "description": "Intermediate production building. Utilises high speed machining to make Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "69835cf601cc70ed8bc90c9b350affbdafb32f99fbe59de56f8869916a8b279f"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Hammer",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_Battery.CR_Battery",
+          "name": "Battery",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_ElectromagneticCoil.CR_ElectromagneticCoil",
+          "name": "Electromagnetic Coil",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_GoethiteLattice.CR_GoethiteLattice",
+          "name": "Goethite Lattice",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HeatShield.CR_HeatShield",
+          "name": "Heat Shield",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_HeavyAmmo.CR_HeavyAmmo",
+          "name": "Heavy Ammo",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Impeller.CR_Impeller",
+          "name": "Impeller",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IntermediateBuildingMaterial.CR_IntermediateBuildingMaterial",
+          "name": "Intermediate Building Material",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_IonStabilizer.CR_IonStabilizer",
+          "name": "Ion Stabilizer",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Nozzle.CR_Nozzle",
+          "name": "Nozzle",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Pump.CR_Pump",
+          "name": "Pump",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_ReinforcedFrame.CR_ReinforcedFrame",
+          "name": "Reinforced Frame",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_ReinforcedHousing.CR_ReinforcedHousing",
+          "name": "Reinforced Housing",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_ShotgunAmmo.CR_ShotgunAmmo",
+          "name": "Shotgun Ammo",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_StandardAmmo.CR_StandardAmmo",
+          "name": "Standard Ammo",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Turbine.CR_Turbine",
+          "name": "Turbine",
+          "group": "Mega Press"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_Valve.CR_Valve",
+          "name": "Valve",
+          "group": "Mega Press"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/UniversalStorage/BD_UniversalStorage.BD_UniversalStorage",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/UniversalStorage/BD_UniversalStorage.BD_UniversalStorage",
+      "assetName": "BD_UniversalStorage",
+      "gameName": "Multistorage",
+      "appName": "Multistorage",
+      "appId": "multistorage",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_UniversalStorage_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_UniversalStorage_Icon.T_UniversalStorage_Icon",
+        "file": "images/T_UniversalStorage_Icon-5a6f6df1fcab.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "4588e9be7b9e40c602ddc5d16ce2177482910953872b25160c26e50e5eb9664e",
+        "bytes": 131020
+      },
+      "description": "Stores excess items that can not be sent anywhere else.  Holds up to 2500 units. Can store multiple distinct items.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "c69a440e9fc19c5e497bbd28484e5586659188b935a0e515665791913232e7ff"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::UniversalStorage",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/LiquidExtractor/BD_LiquidExtractor.BD_LiquidExtractor",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/LiquidExtractor/BD_LiquidExtractor.BD_LiquidExtractor",
+      "assetName": "BD_LiquidExtractor",
+      "gameName": "Oil Extractor",
+      "appName": "Oil Extractor",
+      "appId": "liquidextractor",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_LiquidExtractor_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_LiquidExtractor_Icon.T_LiquidExtractor_Icon",
+        "file": "images/T_LiquidExtractor_Icon-fd2df6d6e06e.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "a3688d92f3a6a33b2211e226d5213009e413a4475341cc2dfc1a37c1f74de95f",
+        "bytes": 120998
+      },
+      "description": "Used to extract Powerium. Can be placed only on Powerium deposits.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "bc27ec22a026f2a145d9ff09f665dcbde4ee08a9a26e882afd082105425ce2a2"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::LiquidExtractor",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_MagicOilOre.CR_MagicOilOre",
+          "name": "Crude Oil",
+          "group": "Oil Extractor"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Exporter/BD_Exporter.BD_Exporter",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Exporter/BD_Exporter.BD_Exporter",
+      "assetName": "BD_Exporter",
+      "gameName": "Orbital Cargo Launcher",
+      "appName": "Orbital Cargo Launcher",
+      "appId": "orbital_cargo_launcher",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/Buildings/Exporter/T_Exporter_Icon.0",
+        "source": "/Game/Chimera/Buildings/Exporter/T_Exporter_Icon.T_Exporter_Icon",
+        "file": "images/T_Exporter_Icon-3e0cfa7c4dd1.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "9232a0ccfa78c0a70f985438fc4dff4928861c77324b11fe47960bfcbdc4a4ca",
+        "bytes": 76111
+      },
+      "description": "Sends supplied items to Corporations. Each sent Product increases your Value and reputation with selected Corporation.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "f5ad9409f88bc61156c078075ae0b17a59255e419803de12e54998720cfa622d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::Exporter",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/ExporterTier2/BD_ExporterTier2.BD_ExporterTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/ExporterTier2/BD_ExporterTier2.BD_ExporterTier2",
+      "assetName": "BD_ExporterTier2",
+      "gameName": "Orbital Cargo Launcher v.2",
+      "appName": "Orbital Cargo Launcher v.2",
+      "appId": "exportertier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_ExporterTier2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_ExporterTier2_Icon.T_ExporterTier2_Icon",
+        "file": "images/T_ExporterTier2_Icon-96450a0df4d0.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "9c77986e9847dc2cb7582a10413e8d8453a8e4caabe2bc9f1c5e62bfa8c56a5c",
+        "bytes": 86025
+      },
+      "description": "Sends items to Corporations. Each Product sent increases your Value and reputation with the selected Corporation. Allows for the sending of optimized Products to Corporations.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "9c58e0c5f829b33c54249e7eff3ba27099e801cb71416cb8a64bd1427352f441"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::ExporterTier2",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/MechanicalDrill/BD_MechanicalDrill.BD_MechanicalDrill",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/MechanicalDrill/BD_MechanicalDrill.BD_MechanicalDrill",
+      "assetName": "BD_MechanicalDrill",
+      "gameName": "Ore Excavator",
+      "appName": "Ore Excavator",
+      "appId": "ore_excavator",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_MechanicalDrill_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_MechanicalDrill_Icon.T_MechanicalDrill_Icon",
+        "file": "images/T_MechanicalDrill_Icon-ed6f10bfce92.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "51472554f5b496f4bd477dcbe2713fb44ffd5f117c2be6f61d41e0f3905df1f2",
+        "bytes": 132039
+      },
+      "description": "Crucial during the early phase of the mission. Used to extract basic ores. Can be placed only on Titanium, Wolfram, and Calcium deposits.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "59ed61abe4e021fcce2dfe883aa607b360e1d3c098eaeee6332bdcc714e9fd35"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::MechanicalDrill",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_CalciumOre_MechanicalDrill.CR_CalciumOre_MechanicalDrill",
+          "name": "Calcium Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_TitaniumOre_MechanicalDrill.CR_TitaniumOre_MechanicalDrill",
+          "name": "Titanium Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_WolframOre_MechanicalDrill.CR_WolframOre_MechanicalDrill",
+          "name": "Wolfram Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/MechanicalDrillTier2/BD_MechanicalDrillTier2.BD_MechanicalDrillTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/MechanicalDrillTier2/BD_MechanicalDrillTier2.BD_MechanicalDrillTier2",
+      "assetName": "BD_MechanicalDrillTier2",
+      "gameName": "Ore Excavator v.2",
+      "appName": "Ore Excavator v.2",
+      "appId": "mechanicaldrilltier2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_MechanicalDrillT2_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_MechanicalDrillT2_Icon.T_MechanicalDrillT2_Icon",
+        "file": "images/T_MechanicalDrillT2_Icon-1721753d66d8.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "c5d2fa813f5cdf48bb851823010280ea0b376b54f2bc723347ea1d6ff613e6af",
+        "bytes": 163365
+      },
+      "description": "An improved version of the Ore Excavator offering higher extraction rates. Can be placed only on Titanium, Wolfram, and Calcium deposits.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "96cd43d396f751e8a720e96d91d00b61e1e5f100d9964cc98b81b8a34fae9199"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::MechanicalDrillTier2",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_CalciumOre_MechanicalDrill.CR_CalciumOre_MechanicalDrill",
+          "name": "Calcium Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_TitaniumOre_MechanicalDrill.CR_TitaniumOre_MechanicalDrill",
+          "name": "Titanium Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/MechanicalDrill/CR_WolframOre_MechanicalDrill.CR_WolframOre_MechanicalDrill",
+          "name": "Wolfram Ore",
+          "group": "Ore Excavator / Ore Excavator v.2"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Refinery/BD_Refinery.BD_Refinery",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Refinery/BD_Refinery.BD_Refinery",
+      "assetName": "BD_Refinery",
+      "gameName": "Pressurizer",
+      "appName": "Pressurizer",
+      "appId": "refinery",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_RefineryIcon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_RefineryIcon.T_RefineryIcon",
+        "file": "images/T_RefineryIcon-5b6b378c1b36.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "55a0be9bf8392e3273e24a84d1a250bdb78699955403d16377ce4a72ffea58fa",
+        "bytes": 93326
+      },
+      "description": "Refines raw Helium, Sulphur, and Powerium into Products.",
+      "evidence": {
+        "reason": "The planner ID refinery names Pressurizer. The game BD_Refinery also displays Pressurizer and has BuildingID::Pressurizer. Preserve the legacy app ID; recipe checks use this exact building.",
+        "appBuildingFingerprint": "faca00c294fa6a80783bffcb0b487e6e557913e1ed489dd9e2012755510cbe3e"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Pressurizer",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_PressurizedHelium.CR_PressurizedHelium",
+          "name": "Pressurized Helium",
+          "group": "Pressurizer"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_SulphuricAcid.CR_SulphuricAcid",
+          "name": "Sulphuric Acid",
+          "group": "Pressurizer"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Forge/BD_Forge.BD_Forge",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Forge/BD_Forge.BD_Forge",
+      "assetName": "BD_Forge",
+      "gameName": "Pyro Forge",
+      "appName": "Pyro Forge",
+      "appId": "forge",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Forge_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Forge_Icon.T_Forge_Icon",
+        "file": "images/T_Forge_Icon-811364c5da45.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "60f6f40cb67af1329c4101e464a01cdbd574edfcb4e4556f14cb6e1c1d08558f",
+        "bytes": 156647
+      },
+      "description": "Refines raw Goethite into Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "232a67fea9b6bf8804f3fdf83c18945bfbed90fc1577e560da70eb1542d2f127"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Forge",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_GoethiteIngot.CR_GoethiteIngot",
+          "name": "Goethite Ingot",
+          "group": "Pyro Forge"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_UberTitanium.CR_UberTitanium",
+          "name": "Titanoferrite Ingot",
+          "group": "Pyro Forge"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_UberWolfram.CR_UberWolfram",
+          "name": "Wolfram Steel Ingot",
+          "group": "Pyro Forge"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Pressurizer/BD_Pressurizer.BD_Pressurizer",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Pressurizer/BD_Pressurizer.BD_Pressurizer",
+      "assetName": "BD_Pressurizer",
+      "gameName": "Refinery",
+      "appName": "Refinery",
+      "appId": "pressurizer",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Pressurizer_icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Pressurizer_icon.T_Pressurizer_icon",
+        "file": "images/T_Pressurizer_icon-69dab97d8e0a.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "ed649dbea4eef67abd07b3dc15e5ba966632aa7aa7b1dee3811d56aac2425059",
+        "bytes": 93361
+      },
+      "description": "Refines raw Powerium into Products.",
+      "evidence": {
+        "reason": "The planner ID pressurizer names Refinery. The game BD_Pressurizer also displays Refinery and has BuildingID::Refinery. Preserve the legacy app ID; recipe checks use this exact building.",
+        "appBuildingFingerprint": "b9e21fb242ba7c3d0f78e440c047009c9ffdd817ca66e0766abc9fa19df1022d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Refinery",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_RefinedOil.CR_RefinedOil",
+          "name": "Refined Oil",
+          "group": "Refinery"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Smelter/BD_Smelter.BD_Smelter",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Smelter/BD_Smelter.BD_Smelter",
+      "assetName": "BD_Smelter",
+      "gameName": "Smelter",
+      "appName": "Smelter",
+      "appId": "smelter",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Smelter_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Smelter_Icon.T_Smelter_Icon",
+        "file": "images/T_Smelter_Icon-f9cd9d29330c.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "41e8d4e3e89b95618a2afb09a92efccc3b5910e3ff9203023c48e5231ed883de",
+        "bytes": 118293
+      },
+      "description": "Refines raw Titanium, Wolfram, and Calcium into Products.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "4292707ab18799f8fab65627ed1e8024c4e7e580b8201bec90218f4209bad3d8"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Producing",
+      "gameBuildingId": "ECrBuildingID::Smelter",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_CalciumBlock.CR_CalciumBlock",
+          "name": "Calcium Block",
+          "group": "Smelter"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_TitaniumBar.CR_TitaniumBar",
+          "name": "Titanium Bar",
+          "group": "Smelter"
+        },
+        {
+          "key": "/Game/Chimera/Crafting/CR_WolframBar.CR_WolframBar",
+          "name": "Wolfram Bar",
+          "group": "Smelter"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/SolarPowerGenerator/BD_SolarPowerGenerator.BD_SolarPowerGenerator",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/SolarPowerGenerator/BD_SolarPowerGenerator.BD_SolarPowerGenerator",
+      "assetName": "BD_SolarPowerGenerator",
+      "gameName": "Solar Generator v.1",
+      "appName": "Solar Generator v.1",
+      "appId": "solar_generator_v1",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_SolarPowerGenerator_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_SolarPowerGenerator_Icon.T_SolarPowerGenerator_Icon",
+        "file": "images/T_SolarPowerGenerator_Icon-457ddccf1685.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "03d33b670ba19f03acebf8242db2e43ebf919f4d2024a034e91bb9fc51c86c17",
+        "bytes": 81495
+      },
+      "description": "Basic power generator. Creates energy using photovoltaic cells.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "f90059d00be1cddd70c193b9e5b6adf4e7111596ba11d5aeb010a39ab8dfd034"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Energy",
+      "gameBuildingId": "ECrBuildingID::SolarPowerGenerator",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/SolarPowerGeneratorTier2/BD_SolarPowerGeneratorTier2.BD_SolarPowerGeneratorTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/SolarPowerGeneratorTier2/BD_SolarPowerGeneratorTier2.BD_SolarPowerGeneratorTier2",
+      "assetName": "BD_SolarPowerGeneratorTier2",
+      "gameName": "Solar Generator v.2",
+      "appName": "Solar Generator v.2",
+      "appId": "solar_generator_v2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_solarPowerGeneratorT2_icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_solarPowerGeneratorT2_icon.T_solarPowerGeneratorT2_icon",
+        "file": "images/T_solarPowerGeneratorT2_icon-80d0e23d9401.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "03419809af700dc3d38ab39cd623e08250f77e5affdaba408b6cbba18010bd2a",
+        "bytes": 117200
+      },
+      "description": "More advanced power generator. Creates energy using higher efficiency photovoltaic cells.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "43360fe5d751caabf0f2def3b0f8918c2238b39f35b1536f1c7f6235faa69eae"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Energy",
+      "gameBuildingId": "ECrBuildingID::SolarPowerGeneratorTier2",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/ResourceRedistributor/BD_ResourceRedistributor.BD_ResourceRedistributor",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/ResourceRedistributor/BD_ResourceRedistributor.BD_ResourceRedistributor",
+      "assetName": "BD_ResourceRedistributor",
+      "gameName": "Storage Depot v.1",
+      "appName": "Storage Depot v.1",
+      "appId": "storage_depot_v1",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_ResourceRedistributor_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_ResourceRedistributor_Icon.T_ResourceRedistributor_Icon",
+        "file": "images/T_ResourceRedistributor_Icon-11467956c25a.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "97c2c51963c446723b318420df2d78aa64ab05001ff0bfc6ea71f0395db284b2",
+        "bytes": 77193
+      },
+      "description": "Redistributes items evenly to all connected buildings. Can store up to 400 units of one selected item.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "4bae2baca3b2ba7e0896887adfb2259e8c93eb0facf2914fc092274f61f10e29"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::ResourceRedistributor",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Storage/BD_Storage.BD_Storage",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Storage/BD_Storage.BD_Storage",
+      "assetName": "BD_Storage",
+      "gameName": "Storage Depot v.2",
+      "appName": "Storage Depot v.2",
+      "appId": "storage_depot_v2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Storage_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Storage_Icon.T_Storage_Icon",
+        "file": "images/T_Storage_Icon-3e9efbe9d358.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "faedc9926745c63d00fd73f3dc6d9940bfca6a5b9d7501f57c04dd2423af36c1",
+        "bytes": 82896
+      },
+      "description": "Redistributes items evenly to all connected buildings. Can store up to 1600 units of one selected item.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "4a6ccbd10d474a5fdf509fc9f713b6713818c2b7b25b8f1b9df26a178f91bc93"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::Storage",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/AcidExtractor/BD_AcidExtractor.BD_AcidExtractor",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/AcidExtractor/BD_AcidExtractor.BD_AcidExtractor",
+      "assetName": "BD_AcidExtractor",
+      "gameName": "Sulfur Extractor",
+      "appName": "Sulfur Extractor",
+      "appId": "sulfur_extractor",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_AcidExtractor_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_AcidExtractor_Icon.T_AcidExtractor_Icon",
+        "file": "images/T_AcidExtractor_Icon-61d24d19ffb4.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "966b50776a1e0966b7b2fd3b3a2f017a495e9065e3cd3d9327dadba0440ae42a",
+        "bytes": 130015
+      },
+      "description": "Used to extract Sulfur. Can be placed only on Sulfur deposits. Cannot be placed when corrosive gases are present.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "4c33fe00cd9c9e241bc6f45c21862bc75fbdf38b75d469a9525189f8a1b9b15b"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Building",
+      "gameBuildingId": "ECrBuildingID::AcidExtractor",
+      "recipes": [
+        {
+          "key": "/Game/Chimera/Crafting/CR_SulphurOre.CR_SulphurOre",
+          "name": "Sulphur Ore",
+          "group": "Sulfur Extractor"
+        }
+      ]
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Teleporter/BD_Teleporter.BD_Teleporter",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Teleporter/BD_Teleporter.BD_Teleporter",
+      "assetName": "BD_Teleporter",
+      "gameName": "Teleporter",
+      "appName": "Teleporter",
+      "appId": "teleporter",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Teleporter_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Teleporter_Icon.T_Teleporter_Icon",
+        "file": "images/T_Teleporter_Icon-281141526f85.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "1e533e42a8b80a752f4fbf86f5f6373a71c21a1f15c314caf2c5ca3356c143a2",
+        "bytes": 186923
+      },
+      "description": "Allows long distance travel between any two Teleporters.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "a060dbd914e387d2e6fc26a83a093f021b2d37bee5a4eb74120fd821a9b5679b"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::Teleporter",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/WindPowerGenerator/BD_WindPowerGenerator.BD_WindPowerGenerator",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/WindPowerGenerator/BD_WindPowerGenerator.BD_WindPowerGenerator",
+      "assetName": "BD_WindPowerGenerator",
+      "gameName": "Wind Turbine v.1",
+      "appName": "Wind Turbine v.1",
+      "appId": "wind_turbine_v1",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/Buildings/WindPowerGenerator/T_WindPowerGenerator_Icon.0",
+        "source": "/Game/Chimera/Buildings/WindPowerGenerator/T_WindPowerGenerator_Icon.T_WindPowerGenerator_Icon",
+        "file": "images/T_WindPowerGenerator_Icon-f5f6c6bacc4b.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_B8G8R8A8",
+        "sha256": "53c071864ae6e33012dea3865c47cefa8cf9db267551a30faa56d1f8a31fbcb4",
+        "bytes": 68249
+      },
+      "description": "Basic power generator. Converts wind into electric energy.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "104a3c0c6ebafef39497bf2e4941471b62ba6935cd1c6194056fdc65367d2afa"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Energy",
+      "gameBuildingId": "ECrBuildingID::WindPowerGenerator",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/WindPowerGeneratorTier2/BD_WindPowerGeneratorTier2.BD_WindPowerGeneratorTier2",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/WindPowerGeneratorTier2/BD_WindPowerGeneratorTier2.BD_WindPowerGeneratorTier2",
+      "assetName": "BD_WindPowerGeneratorTier2",
+      "gameName": "Wind Turbine v.2",
+      "appName": "Wind Turbine v.2",
+      "appId": "wind_turbine_v2",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_windPowerGeneratorT2_icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_windPowerGeneratorT2_icon.T_windPowerGeneratorT2_icon",
+        "file": "images/T_windPowerGeneratorT2_icon-f715f1a21bb7.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "095f23d4b0f3a32d194214b1886fd1556d4730826b50d90670e7a402474e9213",
+        "bytes": 75349
+      },
+      "description": "More advanced power generator. Converts wind into electric energy with higher efficiency.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "ec99790aca172ebe8cece8f15ccf88bbdc3aaa587e92b8c2bcb1a8397c18ac3d"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Energy",
+      "gameBuildingId": "ECrBuildingID::WindPowerGeneratorTier2",
+      "recipes": []
+    },
+    {
+      "key": "/Game/Chimera/Buildings/Zipline/BD_Zipline.BD_Zipline",
+      "kind": "buildings",
+      "source": "/Game/Chimera/Buildings/Zipline/BD_Zipline.BD_Zipline",
+      "assetName": "BD_Zipline",
+      "gameName": "Zipline Pole",
+      "appName": "Zipline Pole",
+      "appId": "zipline",
+      "status": "confirmed",
+      "renamed": false,
+      "image": {
+        "reference": "/Game/Chimera/UI/Buildings/Icons/T_Zipline_Icon.0",
+        "source": "/Game/Chimera/UI/Buildings/Icons/T_Zipline_Icon.T_Zipline_Icon",
+        "file": "images/T_Zipline_Icon-4a224cbcbc21.png",
+        "width": 512,
+        "height": 512,
+        "pixelFormat": "PF_R8G8B8A8",
+        "sha256": "51ec689740199e71574d05342de6f7df9888fb70d78c095d60d249dacb52955f",
+        "bytes": 74869
+      },
+      "description": "A connector for Ziplines. Used to support long Ziplines.",
+      "evidence": {
+        "reason": "Canonical building identity reviewed using its serialized BuildingName and BuildingID. Placement variants retain separate game identities.",
+        "appBuildingFingerprint": "fdc24b39fac19c0dbca7e5fefb4e01460a40ff7b3067c1639708ff7090fca5f8"
+      },
+      "matchMethod": "explicit_decision",
+      "group": "Logistic",
+      "gameBuildingId": "ECrBuildingID::Zipline",
+      "recipes": []
+    }
+  ]
+}
